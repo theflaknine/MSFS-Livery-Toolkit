@@ -7,7 +7,7 @@ nav_order: 7
 # Trust & safety
 {: .no_toc }
 
-This page exists because the app triggers a few things worth explaining honestly: an "Unknown publisher" warning from Windows, and a couple of small extra helper programs (`ooz.exe`, `texconv.exe`) sitting alongside the main program. Here's exactly what's going on with all of it, and what the app actually does on your machine.
+This page exists because the app triggers a few things worth explaining honestly: an "Unknown publisher" warning from Windows, and a few small extra helper files (`ooz.exe`, `texconv.exe`, `ufbx.dll`) sitting alongside the main program. Here's exactly what's going on with all of it, and what the app actually does on your machine.
 
 1. TOC
 {:toc}
@@ -80,6 +80,17 @@ A few things worth knowing about it:
 - **It's off by default.** The app compiles through the real MSFS SDK/simulator unless you explicitly turn this on, or the 2020 SDK isn't installed, in which case it's the only option since there's nothing else to compile with.
 - **It only ever touches your project's own texture files**: the source artwork you're compiling and the DDS files it writes out. No network access.
 - **A few small Microsoft Visual C++ runtime files ship alongside it** so it runs standalone. These are standard, widely distributed system components, not anything specific to this app.
+
+## What is `ufbx.dll`?
+
+Some aircraft developers publish their paint kit's 3D model as an FBX file. To read one, the app uses [ufbx](https://github.com/ufbx/ufbx), a small open-source FBX reader by Samuli Raivio, MIT licensed. Unlike `ooz.exe` and `texconv.exe` it isn't a separate program: it's a library the app loads when you open an FBX paint kit model.
+
+A few things worth knowing about it:
+
+- **It's ufbx's own code, unmodified**, compiled together with a small wrapper of mine that hands the model's shapes to the app.
+- **It only ever reads the one FBX file you choose.** It writes nothing and has no network access.
+- **Its complete source code ships inside every release**, alongside the license and the build script, so you can read exactly what it does or rebuild it yourself and compare.
+- **It's used narrowly**, only when you load an FBX file as a paint kit model. glTF and GLB paint kit models, and every other feature in the app, never touch it.
 
 ## About the source code
 
