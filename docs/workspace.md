@@ -149,7 +149,7 @@ An aircraft the simulator protects has no 3D view of its own. If its developer p
 ![The padlock prompt with Import model...](assets/images/workspace-paint-kit-import.png)
 
 1. Select **Import model...** on the viewport's padlock prompt, and pick the kit's model: glTF, GLB or FBX.
-2. A **Paint kit model** row appears under **Aircraft model**. Its **File** section shows the path, with **Replace...** and **Remove**.
+2. A **Paint kit model** row appears under the aircraft's row, above the liveries. Its **File** section shows the path, with **Replace...** and **Remove**.
 3. **Kit materials** lists the kit's materials that have no match among the aircraft's textures, and any you changed, with how many were **Matched by name**. Choose a texture for each one that needs it.
 
 ![The Paint kit model row and its Kit materials](assets/images/workspace-paint-kit-model.png)
