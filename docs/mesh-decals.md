@@ -326,7 +326,7 @@ Check the result in the simulator, and open the doors to confirm a decal across 
 
 On MSFS 2024 aircraft, each of the aircraft's levels of detail (LODs) gets only the mesh decals still large enough to see at that distance, with simpler copies of the artwork on the farther LODs. Decals always disappear before the aircraft does. Without this, too many decal vertices can make the simulator switch the aircraft to its simpler LODs too soon, or hide it altogether at a distance. Rebuild a livery made before version 2.7 to get it. MSFS 2020 builds are unchanged.
 
-To see which decals drop off early without compiling, right-click the livery's **Model** or **Mesh decals** row and select **Check LODs**. The result lists each decal that drops early and the first LOD it is missing from. Simpler artwork shows on more LODs. After a check or a build, a decal that drops early also shows a caution in the tree, until you change it.
+To see which decals drop off early without compiling, right-click the livery's **Model** or **Mesh decals** row and select **Check LODs**. The result lists each decal that drops early and the first LOD it is missing from. Simplify a decal's artwork to keep it on more LODs. After a check or a build, a decal that drops early also shows a caution in the tree, until you change it.
 
 ![Check LODs on the Mesh decals folder's menu](assets/images/mesh-decals-check-lods.png)
 
