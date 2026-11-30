@@ -30,7 +30,7 @@ Everything in the project is one tree:
   - **Thumbnails**, **Registration number**, **Details** and **Availability**.
 - **Add new livery...** is always the last row under the project, and **Add textures...** the last row in every Textures folder.
 
-Select any row and its properties appear on the right. Right-click it for everything you can do with it. Icons are coloured by type, the way Blender colours its outliner; if you prefer plain icons, turn on **Monochrome icons** in [Settings]({{ '/configuration.html' | relative_url }}).
+Select any row and its properties appear on the right. Right-click it for everything you can do with it. To rename a mesh decal or a pose, click its name again after a moment, press **F2**, or select **Rename** on its menu. Icons are coloured by type, the way Blender colours its outliner; if you prefer plain icons, turn on **Monochrome icons** in [Settings]({{ '/configuration.html' | relative_url }}).
 
 Opening a project takes you back to the row you last had selected, or to the loaded livery's Textures folder. A project with no liveries yet goes straight into adding one.
 
@@ -71,6 +71,7 @@ If the model is not loaded yet, select **Load aircraft model**. Large aircraft t
 
 - **Click a part** to select it. Its row is revealed in the tree, and its name, model file, material and textures appear on the right. Selecting a row in the tree selects the part in the viewport too.
 - **Ctrl-click** adds a part to the selection or takes it out. **Drag a box** to select everything it touches; hold **Shift** to take only parts entirely inside the box, or **Ctrl** to add to the selection. Clicking empty space clears it.
+- **Auto-scroll**, above the tree, opens the tree at a part's row and scrolls to it when you click the part in the viewport. With it off, the row is still selected but the tree stays where it is; right-click the part and select **Show in tree** to go to it. Mesh decals always scroll into view.
 - **Parts your livery paints** carry a small paintbrush on their icon in the tree: a full one on a painted part, a faded one on a group that holds some painted parts.
 
 ### Hiding parts
@@ -100,7 +101,11 @@ Elsewhere on the toolbar:
 ### Display options
 
 - **Shading**: Wireframe, and Colour by material, which gives every material its own colour.
-- **Lighting**: Studio, Even and Dramatic, all of which light the underside too, so you can check gear bays and belly panels.
+- **Lighting**: Studio, Even and Dramatic, all of which light the underside too, so you can check gear bays and belly panels. **Base colour** shows the livery's textures and decals unlit, in their true colours, for judging a colour without shading.
+
+![The same view under Studio lighting](assets/images/workspace-lighting-studio.png)
+
+![The same view in Base colour](assets/images/workspace-lighting-base-colour.png)
 - **Normal depth**: how strongly normal maps are applied. Turn it down until it matches what you see in MSFS.
 - **Model alignment**: how your livery's own model is placed. See [Mesh liveries]({{ '/mesh-liveries.html' | relative_url }}).
 - **Tree**: **By file** lists every part under its model file. **Node hierarchy** lists them the way the aircraft's developer built them, each part under the node it hangs from. Long chains of empty nodes are merged into one row, and hiding a part hides everything inside it.
@@ -134,6 +139,26 @@ When you select a part, a row of arrow-shaped chips appears at the top of the vi
 **Ctrl+F**, or the box above the tree, finds parts by name. Type part of a name and every match is outlined on the aircraft, with a count. Then **Select all**, **Hide all** or **Show all** act on every match at once, and each is one step for Ctrl+Z.
 
 ![Find in aircraft model, with several matching parts outlined in the viewport](assets/images/find-in-model.png)
+
+---
+
+## Paint kit models
+
+An aircraft the simulator protects has no 3D view of its own. If its developer publishes a paint kit with a 3D model, you can import that model to paint on instead.
+
+![The padlock prompt with Import model...](assets/images/workspace-paint-kit-import.png)
+
+1. Select **Import model...** on the viewport's padlock prompt, and pick the kit's model: glTF, GLB or FBX.
+2. A **Paint kit model** row appears under **Aircraft model**. Its **File** section shows the path, with **Replace...** and **Remove**.
+3. **Kit materials** lists the kit's materials that have no match among the aircraft's textures, and any you changed, with how many were **Matched by name**. Choose a texture for each one that needs it.
+
+![The Paint kit model row and its Kit materials](assets/images/workspace-paint-kit-model.png)
+
+Select a part of the kit model to see its **Kit material** and what it is **Painted with**: one of the aircraft's textures, or **Not painted (grey)**. Change it there if the match is wrong.
+
+On the kit model, [Texture Paint]({{ '/texture-painting.html' | relative_url }}) and clicking a part to add its texture work as usual. Extract UV map, thumbnails and the coverage check don't, and the aircraft can't be posed. The kit's model can differ from the aircraft in the simulator, so check the result there.
+
+If the model file has moved, the prompt offers **Locate model...** instead. **Remove** keeps your Painted with choices, in case you import the model again.
 
 ---
 

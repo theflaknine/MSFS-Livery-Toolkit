@@ -36,7 +36,7 @@ Only the textures you chose are painted; the rest of the aircraft is masked, so 
 
 - **It is an albedo or composite texture.** Normal maps can't be painted.
 - **It has an image.** Choose Generate placeholder or Extract from aircraft first.
-- **The aircraft is shown in the viewport.** Load the aircraft model first. Aircraft protected by the simulator have no 3D view, so they can't be painted.
+- **The aircraft is shown in the viewport.** Load the aircraft model first. Aircraft protected by the simulator have no 3D view of their own: import a [paint kit model]({{ '/workspace.html' | relative_url }}#paint-kit-models) to paint on instead.
 
 ---
 
@@ -106,6 +106,7 @@ Hover a tool for its name, its key and what its modifiers do. Most tools are in 
 | [Text](#text) | T | 2D and 3D |
 | [Fill](#fill) | G | 2D and 3D |
 | [Gradient](#gradient) | Shift+G | 2D and 3D |
+| [Pattern](#pattern) | | 3D |
 | [Clone stamp](#clone-stamp) | S | 2D and 3D |
 | [Move](#move) | V | 2D |
 | [Pen](#stripes) | P | 3D |
@@ -172,6 +173,42 @@ The **gradient editor** starts from the foreground and background colours.
 On a composite texture or a layer mask, every stop is a grey with its own opacity.
 
 ![The Gradient options bar with its editor open](assets/images/paint-gradient.png)
+
+### Pattern
+
+Paints a pattern of hexagons or dots over whole parts in the 3D view, such as a honeycomb over a fuselage.
+
+![A hexagon pattern previewed on a fuselage before it is applied](assets/images/paint-pattern-hexagon.png)
+
+1. Click a part to preview the pattern on it. **Shift+click** adds more parts.
+2. Change the options below. The preview follows them.
+3. Select **Apply** (or press **Enter**) to paint it, or **Cancel** (**Esc**) to start again.
+
+A plain click while a pattern is waiting keeps the parts you picked. A pattern on a large part can take a moment, and a ring shows over the 3D view while it works. A pattern paints colour only: it can't paint a composite channel or a layer mask.
+
+The **Pattern** button opens the pattern's choices:
+
+- **Hexagon**: **Rows** runs the rows of cells **Round** a tube (level on a flat part) or **Along** it (upright on a flat part).
+- **Dots**: the **Shape**, a circle or a shape with 3 to 12 sides, its **Rotation**, which snaps to **Flat** and **Point**, and the **Grid**, **Hexagonal** (every other row shifted half a step) or **Square**.
+
+![The Pattern choices with Dots selected](assets/images/paint-pattern-flyout.png)
+
+![The Pattern options bar with Dots and Halftone](assets/images/paint-pattern-options.png)
+
+| Option | What it does |
+|---|---|
+| **Cell (cm)**, **Line (cm)** | Hexagon: the size of a cell, and the width of the lines between cells. |
+| **Spacing (cm)**, **Dot (cm)** | Dots: the distance between dots, and a dot's width, up to twice the spacing. Wider than the spacing, dots overlap and merge, and a note says so. |
+| **Colours** | The line and cell colours for hexagons, or the dot and background colours for dots. Each has **Clear**, which lets the paint underneath show. |
+| **Fit** | **Seamless**: the same number of cells all the way round, with no seam; cells shrink where the part narrows. **Same size**: cells the same size everywhere, with one seam. Drag the seam line to move it. **Flat**: projected onto a plane, for a fin or any part that isn't a tube. |
+| **Halftone** | Dots only: the dots grow from one size to another across the part. See below. |
+| **Opacity**, **Bleed** | As for [Fill](#fill). |
+
+![Dragging the seam line with Fit set to Same size](assets/images/paint-pattern-seam.gif)
+
+With **Halftone** on, two handles appear on the aircraft, one at each end of the change. On a rounded part they sit on its centre line and slide along it. Drag a handle to move it. To set the size of the dots there, hover over it and scroll, or press **[** and **]**.
+
+![Moving a halftone handle and changing its dot size](assets/images/paint-pattern-halftone.gif)
 
 ### Clone stamp
 
@@ -446,7 +483,7 @@ A tool key works in the view the pointer is over, or was last over.
 
 ## What isn't there yet
 
-- Painting isn't available for aircraft the simulator protects.
+- Aircraft the simulator protects can only be painted on a [paint kit model]({{ '/workspace.html' | relative_url }}#paint-kit-models).
 - One brush stroke doesn't paint albedo and composite channels together. Switch channels to paint each.
 - Painting with Paint through set to To centre plane or All is slow.
 - No layer styles (such as colour overlay), guides or rulers, and you can't select several layers at once.

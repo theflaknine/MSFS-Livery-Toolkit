@@ -66,11 +66,11 @@ In the app, encrypted aircraft are marked with a padlock and described as *prote
     <tr><th scope="row">Registration number</th><td>Yes <sup>7</sup></td><td>Yes <sup>7</sup></td><td>Yes <sup>7, 16</sup></td><td>No</td><td>No</td><td>Partly <sup>8</sup></td></tr>
     <tr><th scope="row">Availability (which configurations a livery appears under)</th><td>Not needed</td><td>Not needed</td><td>Yes</td><td>No</td><td>No</td><td>Partly <sup>9</sup></td></tr>
     <tr><th scope="row">Mesh liveries (your own 3D model)</th><td>Yes <sup>12</sup></td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
-    <tr><th scope="row">Mesh decals (logos and signs from an SVG or PNG, and drawn areas, as geometry)</th><td>Yes <sup>12</sup></td><td>Yes</td><td>Yes <sup>17</sup></td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><th scope="row">Mesh decals (logos and signs from an SVG or PNG, and drawn areas and paths, as geometry)</th><td>Yes <sup>12</sup></td><td>Yes</td><td>Yes <sup>17</sup></td><td>No</td><td>No</td><td>No</td></tr>
     <tr><th scope="row">Hide parts of the aircraft in the simulator</th><td>Yes <sup>12</sup></td><td>Yes</td><td>No <sup>15</sup></td><td>No</td><td>No</td><td>No</td></tr>
     <tr class="matrix-section"><th colspan="7" scope="colgroup">Previews and thumbnails</th></tr>
-    <tr><th scope="row">3D view in the Workspace, including click to add a texture</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
-    <tr><th scope="row">Texture painting, in 2D and on the aircraft in 3D</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><th scope="row">3D view in the Workspace, including click to add a texture</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>Partly <sup>18</sup></td></tr>
+    <tr><th scope="row">Texture painting, in 2D and on the aircraft in 3D</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>Partly <sup>18</sup></td></tr>
     <tr><th scope="row">Rendered thumbnails (experimental)</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
     <tr><th scope="row">Placeholder thumbnails, or your own images</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
     <tr class="matrix-section"><th colspan="7" scope="colgroup">Paintkit Builder</th></tr>
@@ -102,6 +102,7 @@ In the app, encrypted aircraft are marked with a padlock and described as *prote
 15. **The simulator doesn't let a livery for a modular aircraft hide the aircraft's parts.** A modular livery has no model file of its own to hide them from, and the simulator ignores hiding instructions in a livery's model files. I tested this in the simulator.
 16. **Also on modular aircraft that paint a fixed registration of their own.** The livery adds its own painting in place of the aircraft's, so you can set your own number and style, or hide it. A few aircraft that paint one registration from two places can't use this yet.
 17. **Only on modular aircraft whose model has node ids**, the identifiers the simulator merges by. The Mesh decals row says when an aircraft has none. A monolithic aircraft with none still takes mesh decals: they are attached instead. See [Mesh decals]({{ '/mesh-decals.html' | relative_url }}).
+18. **On a paint kit model you import**, such as one from the aircraft's developer, in place of the aircraft's own protected model. The kit's model can differ from the aircraft in the simulator. See [Paint kit models]({{ '/workspace.html' | relative_url }}#paint-kit-models).
 
 <style>
   /* The theme gives every cell a 7.5rem minimum, which pushed this 7-column table past the content width. */

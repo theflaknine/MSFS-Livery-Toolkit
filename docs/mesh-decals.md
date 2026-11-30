@@ -7,7 +7,7 @@ nav_order: 3.6
 # Mesh decals
 {: .no_toc }
 
-A **mesh decal** is a logo, sign, placard, line of text or area of colour added to the aircraft as thin geometry just off its skin, instead of being painted into its textures. An SVG decal, a text or an area stays sharp however close you get. A PNG decal is still an image, but it covers only its own small patch of the aircraft, so it can carry far more detail there than the aircraft's own texture. None of them needs a 3D modelling tool: you pick a decal from the library, give the toolkit an SVG or a PNG, type a text or draw an area, and the toolkit cuts it to the shape of the skin and builds it with your livery.
+A **mesh decal** is a logo, sign, placard, line of text, stripe or area of colour added to the aircraft as thin geometry just off its skin, instead of being painted into its textures. An SVG decal, a text, a path or an area stays sharp however close you get. A PNG decal is still an image, but it covers only its own small patch of the aircraft, so it can carry far more detail there than the aircraft's own texture. None of them needs a 3D modelling tool: you pick a decal from the library, give the toolkit an SVG or a PNG, type a text or draw a path or an area, and the toolkit cuts it to the shape of the skin and builds it with your livery.
 
 ![A mesh decal placed on the aircraft, with its properties on the right](assets/images/mesh-decals-overview.png)
 
@@ -22,12 +22,13 @@ Mesh decals work on **MSFS 2024 aircraft**, both monolithic and modular, includi
 
 ---
 
-## SVG, PNG, text or area
+## SVG, PNG, text, path or area
 
 - **An SVG** becomes one solid colour per shape, with no texture, so its edges stay clean at any size. Solid colours and linear gradients are supported. This suits logos and lettering.
 - **A PNG** becomes one textured rectangle, much sharper than the aircraft's own texture, for small signs and placards. The image can be up to 4096 pixels on each side; the toolkit never resizes it. A PNG from the library can also have its own [comp and normal maps](#comp-and-normal-maps).
 - **A text** is a line of lettering in any font installed in Windows, such as a registration. It is shapes like an SVG, so it stays sharp, and you can change the text at any time. See [Text](#text).
 - **An area** is one colour inside a curve you draw on the aircraft, such as a belly colour. Its edge is geometry, so it stays sharp however close you get, and it runs cleanly across texture seams. See [Drawing an area](#drawing-an-area).
+- **A path** is a stripe of one colour along a line you draw on the aircraft, such as a stripe up the tail. Its width can change along it, and it can have shaped ends and an outline. See [Drawing a path](#drawing-a-path).
 
 {: .note }
 > Convert any text to paths in your vector editor before you export an SVG, or the text can't be shown. For a line of text on its own, use [Add text](#text) instead.
@@ -41,6 +42,7 @@ Load the livery's aircraft in the viewport. In the [Workspace]({{ '/workspace.ht
 - **From library**: opens the [decal library](#the-decal-library) beside the 3D view.
 - **From image...**: an SVG from a link or a file, or a PNG from a file. See below.
 - **Draw area**: see [Drawing an area](#drawing-an-area).
+- **Draw path**: see [Drawing a path](#drawing-a-path).
 - **Add text**: see [Text](#text).
 
 ![The Add mesh decal menu](assets/images/mesh-decals-add-menu.png)
@@ -138,6 +140,10 @@ An area is mirrored: you draw one side, and the other side follows. To change an
 
 In the drawing view, the wheel zooms, a right or middle drag pans, and **Ctrl** with a middle drag zooms too.
 
+**Show textures** shows the livery's own textures on the parts it paints, and the rest grey, so you can trace an area along a line already in the livery, such as a cheat line. It is off by default, and the toolkit remembers your choice.
+
+![Draw Area with Show textures on, an area traced along the livery's paint](assets/images/mesh-decals-area-show-textures.png)
+
 ### The centre line
 
 - In **Top**, **Bottom**, **Front** and **Back**, the centre line is drawn, and a point close to it snaps onto it and shows a diamond. Hold **Alt** while dragging to keep a point off it.
@@ -163,6 +169,48 @@ In the drawing view, the wheel zooms, a right or middle drag pans, and **Ctrl** 
 
 {: .note }
 > Areas are designed round a single fuselage. On a twin-boom aircraft or a flying wing, an area may come out partly drawn, or not at all, so check it in the 3D view before compiling.
+
+---
+
+## Drawing a path
+
+A path is drawn straight on the aircraft in the 3D view.
+
+![Drawing a path up the fin with the Pen](assets/images/mesh-path-draw.gif)
+
+1. In the **Mesh decals** folder, select **Add mesh decal...**, then **Draw path**. The Workspace switches to **Draw Path**, and the tree and properties close to give the 3D view room.
+2. With the **Pen** (**P**), click the aircraft to add points. Clicking the path inserts a point. Clicking the first point of a path with three or more points closes it.
+3. Press **Enter**, or double-click, to end the line.
+4. Select **Done** at the top right of the page. **Discard** leaves without keeping your changes.
+
+A path needs at least 2 points. A new path starts with the last path's settings. To change a path later, select **Edit path** in its properties.
+
+### Editing points
+
+- **Edit points** (**A**) drags points, widths and the tangent handles, and never adds points.
+- Right-click a point for **Sharp corner** (or **Alt+click** it), **Reset handles** and **Split at crease**.
+- Where the path crosses a sharp crease in the skin, such as the edge of a fin, the toolkit puts a joint there, shown as a gold diamond. It slides only along the crease. Clear **Split at crease** on it to move it freely.
+
+![Sliding a gold joint along a crease](assets/images/mesh-path-crease.gif)
+
+### A path's properties
+
+- **Path**: **Colour**, **Draw order** and **Edit path**.
+- **Width**: **All points (cm)** sets every point at once. Each point has its own **Width (cm)** under **Point**, and the path tapers between them. **Previous** and **Next** step through the points.
+
+![A path's Width and Point settings](assets/images/mesh-path-width.png)
+
+- **Closed**: joins the last point to the first. It needs three points. A closed path is a loop with no ends, and is never filled inside.
+- **Ends**: **Start** and **End**, each **Square**, **Round**, **Pointed**, **Triangular**, **Forked** or **Runs off**.
+
+![A path's Ends](assets/images/mesh-path-ends.png)
+
+- **Outline**: **Thickness (cm)**, its **Position** (**Inside**, **Centre** or **Outside** the path's edge) and its **Colour**.
+
+![A path's Outline](assets/images/mesh-path-outline.png)
+
+- **Mirror**: **Mirrored** draws the same path on the other side of the aircraft. Each side stops at the centre line.
+- **Projects onto** with **Add parts**, and **Finish**, as for any mesh decal.
 
 ---
 
@@ -203,6 +251,18 @@ Normally a decal sits on the skin and faces it. Change **Projection direction** 
 - **Copy to other side**, on the decal's menu or in **Placement**, adds a separate decal in the mirror position on the other side of the aircraft, mask included. The artwork isn't flipped, so lettering still reads the right way round.
 - **Duplicate** makes a copy in the same place.
 
+### Appending from another livery
+
+To reuse decals from another project on the same aircraft, right-click the **Mesh decals** folder and select **Append decals...**.
+
+![The Append decals dialog](assets/images/mesh-decals-append.png)
+
+1. In **From**, choose a recent project, or **Browse for a project...**.
+2. Select the decals to bring in. **Filter by name** and **Select all** help with a long list. Decals with the same artwork, such as one stencil placed several times, are grouped together.
+3. Select **Append** with the number of decals.
+
+Only decals from the same aircraft can be appended. A decal whose parts aren't all on this aircraft shows **Some parts missing**, and comes in on the parts that are. One with none of its parts here **Can't be placed**, and is left out. One **Ctrl+Z** undoes the whole append.
+
 {: .tip }
 > Keep decals to a sensible size. A decal wider than the curve of the fuselage can take is stretched where the surface turns away, and the properties warn you when more than 5% of it is stretched.
 
@@ -215,6 +275,8 @@ Normally a decal sits on the skin and faces it. Change **Projection direction** 
 A decal that crosses a door or a control surface is cut into pieces, and each piece moves with its own part, so the logo opens with the door.
 
 On a modular aircraft, some parts can't take a livery's geometry at all. They are dimmed in the list, and that piece of the decal won't appear in the simulator.
+
+On MSFS 2024 modular aircraft, decals also go on parts that flex, such as a wing that bends, and bend with them. On other aircraft a flexing part is dimmed, with the reason: "Can't take mesh decals on this aircraft: this part flexes."
 
 ---
 
@@ -259,3 +321,13 @@ The **Mesh decals** folder's **Compile** section shows the **Status**. The copy 
 Compile as usual. Every visible mesh decal of the livery is built into one model, which the simulator merges with the aircraft, the same way as a [mesh livery's own model]({{ '/mesh-liveries.html' | relative_url }}). A livery can have both your own model and mesh decals.
 
 Check the result in the simulator, and open the doors to confirm a decal across one moves with it.
+
+### Levels of detail
+
+On MSFS 2024 aircraft, each of the aircraft's levels of detail (LODs) gets only the mesh decals still large enough to see at that distance, with simpler copies of the artwork on the farther LODs. Decals always disappear before the aircraft does. Without this, too many decal vertices can make the simulator switch the aircraft to its simpler LODs too soon, or hide it altogether at a distance. Rebuild a livery made before version 2.7 to get it. MSFS 2020 builds are unchanged.
+
+To see which decals drop off early without compiling, right-click the livery's **Model** or **Mesh decals** row and select **Check LODs**. The result lists each decal that drops early and the first LOD it is missing from. Simpler artwork shows on more LODs. After a check or a build, a decal that drops early also shows a caution in the tree, until you change it.
+
+![Check LODs on the Mesh decals folder's menu](assets/images/mesh-decals-check-lods.png)
+
+The limits are in `mesh-decal-lods.json` in `%LOCALAPPDATA%\MsfsLiveryToolkit`, which explains each setting. Changes apply to the next build or check. Delete the file to restore the defaults.

@@ -164,7 +164,7 @@ You are asked before anything is cleared or removed. **Right-click** any texture
 
 ### Working on several textures at once
 
-Hold **Ctrl** to add individual textures to your selection, or **Shift** to select a run of them. The properties panel then shows how many are selected and the actions for all of them at once.
+Hold **Ctrl** to add individual textures to your selection, or **Shift** to select a run of them. The properties panel then shows how many are selected and the actions for all of them at once. When **Extract from aircraft** or **Clear image** runs on several textures, a report opens only if a texture was skipped or something else was used in its place, listing each one by its full name.
 
 ### Splitting a composite into separate images
 
