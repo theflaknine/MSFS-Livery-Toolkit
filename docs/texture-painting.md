@@ -200,9 +200,11 @@ The **Pattern** button opens the pattern's choices:
 | **Cell (cm)**, **Line (cm)** | Hexagon: the size of a cell, and the width of the lines between cells. |
 | **Spacing (cm)**, **Dot (cm)** | Dots: the distance between dots, and a dot's width, up to twice the spacing. Wider than the spacing, dots overlap and merge, and a note says so. |
 | **Colours** | The line and cell colours for hexagons, or the dot and background colours for dots. Each has **Clear**, which lets the paint underneath show. |
-| **Fit** | **Seamless**: the same number of cells all the way round, with no seam; cells shrink where the part narrows. **Same size**: cells the same size everywhere, with one seam. Drag the seam line to move it. **Flat**: projected onto a plane, for a fin or any part that isn't a tube. |
+| **Fit** | **Seamless**: the same number of cells all the way round, with no seam; cells shrink where the part narrows. **Same size**: cells the same size everywhere, with one seam. **Flat**: projected onto a plane, for a fin or any part that isn't a tube. |
 | **Halftone** | Dots only: the dots grow from one size to another across the part. See below. |
 | **Opacity**, **Bleed** | As for [Fill](#fill). |
+
+**Fit** decides what happens where a pattern wraps round a part. **Seamless**, the default, fits the same number of cells all the way round, so the pattern meets itself with no seam, but the cells shrink where the part narrows, such as towards the tail. **Same size** keeps every cell the same size, so the pattern meets itself in one seam along the part, shown as an orange line. It starts underneath the part. Drag the line round the part to move the seam somewhere it shows less, and the preview follows. The line appears on rounded parts only.
 
 ![Dragging the seam line with Fit set to Same size](assets/images/paint-pattern-seam.gif)
 
