@@ -22,10 +22,14 @@ Liveries with a [mesh model]({{ '/mesh-liveries.html' | relative_url }}) have it
 ## Running a build
 
 1. Select **Compile project**, then **Compile** to confirm. The app locks navigation for the whole build to protect your data.
-2. A progress bar tracks status (for example "Building livery N of M").
-3. On success, use the quick actions to **Open build log** or **Open folder** for the built package.
+2. A progress bar tracks status (for example "Building livery N of M"), including while [mesh decals]({{ '/mesh-decals.html' | relative_url }}) are prepared, which can take a while on a large aircraft.
+3. On success, the message starts with the time the build finished. Use the quick actions to **Open build log** or **Open folder** for the built package.
 
 If you click **Cancel**, the toolkit stops its build chain, but it won't force-terminate a simulator run the SDK has already started.
+
+### Textures you take off a livery
+
+When you remove a texture from a livery, the next compile removes its built files from the package, so it no longer shows in the simulator. Only files a compile wrote, and that haven't changed since, are removed. Files you added to the built livery yourself are left alone.
 
 ## Other build actions
 
@@ -59,6 +63,7 @@ are worth reading before you do.
   configuration the aircraft offers. The build will succeed, but the livery will never appear in the
   simulator with nothing to say why. Change which configurations it appears under on its **Availability**
   node.
+- **Textures extracted incorrectly by an earlier version.** Lists normal maps and composite textures extracted before version 2.8, which look different in the simulator from the base aircraft's own textures. Select **Fix textures** at the end of the line to repair them. See [Extracted textures from earlier versions]({{ '/creating-liveries.html' | relative_url }}#extracted-textures-from-earlier-versions).
 - **Texture coverage not checked.** Shown instead of the checks above for an aircraft protected by the
   simulator, whose files that say which textures are needed can't be read. Check the livery in the
   simulator for pink areas. See [Supported aircraft]({{ '/supported-aircraft.html' | relative_url }}).

@@ -7,7 +7,7 @@ nav_order: 3.6
 # Mesh decals
 {: .no_toc }
 
-A **mesh decal** is a logo, sign, placard, line of text, stripe or area of colour added to the aircraft as thin geometry just off its skin, instead of being painted into its textures. An SVG decal, a text, a path or an area stays sharp however close you get. A PNG decal is still an image, but it covers only its own small patch of the aircraft, so it can carry far more detail there than the aircraft's own texture. None of them needs a 3D modelling tool: you pick a decal from the library, give the toolkit an SVG or a PNG, type a text or draw a path or an area, and the toolkit cuts it to the shape of the skin and builds it with your livery.
+A **mesh decal** is a logo, sign, placard, line of text, stripe, area of colour or painted-on door outline added to the aircraft as thin geometry just off its skin, instead of being painted into its textures. An SVG decal, a text, a path or an area stays sharp however close you get. A PNG decal is still an image, but it covers only its own small patch of the aircraft, so it can carry far more detail there than the aircraft's own texture. None of them needs a 3D modelling tool: you pick a decal from the library, give the toolkit an SVG or a PNG, type a text or draw a path or an area, and the toolkit cuts it to the shape of the skin and builds it with your livery.
 
 ![A mesh decal placed on the aircraft, with its properties on the right](assets/images/mesh-decals-overview.png)
 
@@ -22,13 +22,14 @@ Mesh decals work on **MSFS 2024 aircraft**, both monolithic and modular, includi
 
 ---
 
-## SVG, PNG, text, path or area
+## Kinds of mesh decal
 
 - **An SVG** becomes one solid colour per shape, with no texture, so its edges stay clean at any size. Solid colours and linear gradients are supported. This suits logos and lettering.
-- **A PNG** becomes one textured rectangle, much sharper than the aircraft's own texture, for small signs and placards. The image can be up to 4096 pixels on each side; the toolkit never resizes it. A PNG from the library can also have its own [comp and normal maps](#comp-and-normal-maps).
+- **A PNG** becomes one textured rectangle, much sharper than the aircraft's own texture, for small signs and placards. The image can be up to 4096 pixels on each side; the toolkit never resizes it. A PNG can also have its own [comp and normal maps](#comp-and-normal-maps).
 - **A text** is a line of lettering in any font installed in Windows, such as a registration. It is shapes like an SVG, so it stays sharp, and you can change the text at any time. See [Text](#text).
 - **An area** is one colour inside a curve you draw on the aircraft, such as a belly colour. Its edge is geometry, so it stays sharp however close you get, and it runs cleanly across texture seams. See [Drawing an area](#drawing-an-area).
 - **A path** is a stripe of one colour along a line you draw on the aircraft, such as a stripe up the tail. Its width can change along it, and it can have shaped ends and an outline. See [Drawing a path](#drawing-a-path).
+- **A rounded rectangle** is a band of colour round a rounded rectangle you place on the aircraft, such as the outline of a painted-on door. Its edges and corners can be moved, bent and shaped. See [Rounded rectangles](#rounded-rectangles).
 
 {: .note }
 > Convert any text to paths in your vector editor before you export an SVG, or the text can't be shown. For a line of text on its own, use [Add text](#text) instead.
@@ -43,6 +44,7 @@ Load the livery's aircraft in the viewport. In the [Workspace]({{ '/workspace.ht
 - **From image...**: an SVG from a link or a file, or a PNG from a file. See below.
 - **Draw area**: see [Drawing an area](#drawing-an-area).
 - **Draw path**: see [Drawing a path](#drawing-a-path).
+- **Rounded rectangle**: see [Rounded rectangles](#rounded-rectangles).
 - **Add text**: see [Text](#text).
 
 ![The Add mesh decal menu](assets/images/mesh-decals-add-menu.png)
@@ -93,12 +95,16 @@ Samples are read-only. Right-click one and select **View decal...** to see how i
 
 ### Comp and normal maps
 
-A PNG library decal can have two maps of its own, shown in the 3D view and in the simulator:
+A PNG decal can have two maps of its own, shown in the 3D view and in the simulator:
 
 - **A comp map** gives the decal its own roughness, metal and ambient occlusion, packed one per colour channel as in the aircraft's own composite textures. It replaces the Finish settings, which then show **From the comp map**.
 - **A normal map** gives the decal its own bumps, such as the rim of a static port.
 
 Each map needs the artwork's proportions, and is resized to the artwork's size in the build. **Samples > Details** has four static ports with both maps, to show how they work.
+
+A PNG decal you placed has the same two maps in the **Maps** section of its properties: **Comp map** and **Normal map**, each with **Add...**, then **Change...** and **Remove**. So a decal added from an image file doesn't have to go through the library first.
+
+![The Maps section of a placed PNG decal](assets/images/mesh-decals-maps.png)
 
 ### A placed decal and the library
 
@@ -185,6 +191,12 @@ A path is drawn straight on the aircraft in the 3D view.
 
 A path needs at least 2 points. A new path starts with the last path's settings. To change a path later, select **Edit path** in its properties.
 
+### The centre line
+
+While you draw, the aircraft's centre line is drawn on the skin, and a point close to it snaps onto it, with a red ring where it will land. Hold **Ctrl** to keep a point off it, or drag a point away to free it. A mirrored path that crosses the centre line, or ends on it, joins its other side smoothly there, as one arch. Make the point a **Sharp corner** for a mitred join, a V.
+
+![A path snapping to the centre line over the top of the fuselage](assets/images/mesh-path-centre-line.png)
+
 ### Editing points
 
 - **Edit points** (**A**) drags points, widths and the tangent handles, and never adds points.
@@ -214,6 +226,44 @@ A path needs at least 2 points. A new path starts with the last path's settings.
 
 ---
 
+## Rounded rectangles
+
+A rounded rectangle puts a band of paint round a rounded rectangle on the aircraft, such as the outline of a painted-on door or hatch. You place it, then shape it on the aircraft until it matches.
+
+![A rounded rectangle round a door, with its dots showing](assets/images/mesh-decals-rounded-rectangle.png)
+
+1. In the **Mesh decals** folder, select **Add mesh decal...**, then **Rounded rectangle**.
+2. Click the aircraft where it should go. A new rounded rectangle starts with the last one's settings.
+
+### Shaping it on the aircraft
+
+With the rounded rectangle selected, its outline shows on the skin with dots on it:
+
+- **Drag the shape**, or its arrows, to move it over the skin, and the ring to turn it.
+- **Drag the outline** between the dots to move that edge.
+- **The round white dot** on each edge bends the edge, through the dot, for a door side that curves. Hold **Shift** to keep the bend in the middle of the edge.
+- **A white square** at each corner moves that corner freely, such as for a sloped door top. Hold **Shift** to move it straight across or straight up.
+- **The round gold dots**, where a corner's curve meets each edge, set how far the curve reaches. **The gold diamond** on the curve sets its shape: towards the corner is squarer, away is rounder.
+- Hold **Ctrl** for whole centimetres. **Esc** cancels a drag, and each drag is one step for **Ctrl+Z**.
+
+![Bending an edge, then moving a corner](assets/images/mesh-decals-rounded-rectangle-bend.gif)
+
+Point at a dot and press **full stop** to fly to it and turn about it. Right-click the rounded rectangle and select **Reset to rectangle** to straighten bent edges and moved corners again.
+
+### A rounded rectangle's properties
+
+- **Shape**: **Width (cm)** and **Height (cm)**, the size of the box round the shape, and **Rotation**.
+- **Corners**: the size of each corner's curve, **Across** the top or bottom edge and **Up** the side, and its **Shape**: 0% is a straight cut, 50% a quarter ellipse, 100% nearly square. **Link left and right** and **Link top and bottom** keep the corners matching.
+- **Band**: **Position**, **Inside** or **Outside** the outline, the **Gap (mm)** between the outline and the band, the **Band width (cm)**, its **Colour** and **Draw order**.
+- **Outline**: an outline round the band, as on a [path](#a-paths-properties).
+- **Projects onto** with **Add parts**, and **Finish**, as for any mesh decal.
+
+![A rounded rectangle's properties](assets/images/mesh-decals-rounded-rectangle-sheet.png)
+
+**Copy to other side** and **Duplicate** work as for any mesh decal. A copy on the other side is the mirror image.
+
+---
+
 ## Placing and moving
 
 ![A selected mesh decal with its handles in the 3D view](assets/images/mesh-decals-handles.png)
@@ -236,6 +286,8 @@ The selected decal's triangles are drawn faintly over it, so you can see how hea
 ![A selected mesh decal with its corner handles and its wireframe](assets/images/mesh-decals-corners.png)
 
 The **Placement** section has the exact values: **Width (metres)**, **Rotation (degrees)**, **Flip** horizontally and vertically, and for a PNG, **Sharpness** in pixels per metre. **Reposition on aircraft** moves the decal to the next place you click.
+
+To see exactly how a decal is projected, right-click it and select **Align view to decal**, or select the same link in the heading of its **Placement** section (**Shape** for a rounded rectangle). The view turns to look straight at the decal, in the orthographic view, and turns about its centre.
 
 ![A mesh decal's Placement section](assets/images/mesh-decals-placement.png)
 
@@ -301,10 +353,36 @@ The mask moves, turns and resizes with the decal, and each outline and the mask 
 ![A mesh decal's Colours, Finish and draw order](assets/images/mesh-decals-sheet.png)
 
 - **Colours** (SVG only): exclude a colour to remove it from the decal, such as a panel behind a logo. The rest of the logo keeps its size and position.
-- **Finish**: select **Roughness** or **Metallic** to give the decal its own finish; cleared, it keeps the finish of the surface underneath. **Blend** sets how much of the value replaces the surface's own. With several colours, **Apply to** picks one colour or **All colours**. The viewport shows an approximation of the finish. A PNG decal with a [comp map](#comp-and-normal-maps) takes its finish from the map instead.
+- **Finish**: select **Roughness** or **Metallic** to give the decal its own finish; cleared, it keeps the finish of the surface underneath. **Blend** sets how much of the value replaces the surface's own. With several colours, **Apply to** picks one colour or **All colours**. The viewport shows an approximation of the finish. A PNG decal with a [comp map](#comp-and-normal-maps) takes its finish from the map instead, and has **Roughness**, **Metallic** and **Occlusion**: how much of each comp map value replaces the paint's.
+- **Colour**, in **Finish**: how much of the decal's own colour replaces the paint's. At 0% the paint's colour shows, and the decal adds only its bumps and finish, so a rivet or fastener can take its colour from your paint.
 - **Draw order**: where decals overlap, the higher draw order is on top, from -999 to 999. The **Mesh decals** folder lists every decal with its draw order, and right-clicking a decal offers **Move up**, **Move down**, **Move to top** and **Move to bottom**. The viewport layers every decal by draw order, as the simulator does: your mesh decals, your own model's decals and the aircraft's. The **i** beside **Draw order** lists the decals this one overlaps, under **Draws over**, **Same draw order** and **Draws under**.
 
 The **Eye** on a decal's row hides it in the viewport and leaves it out of the build.
+
+---
+
+## Working on several decals
+
+### Selecting several
+
+**Ctrl+click** decals in the tree, or **Ctrl+click** them in the 3D view, to add them to the selection or take them out. **Shift+click** a row to select a run of them. Start with a plain click on one decal. Image, text and library decals can be selected together; areas, paths and rounded rectangles can't.
+
+Right-click any selected decal, in the tree or the 3D view, for what works on all of them: **Refresh from library**, **Duplicate**, **Copy to other side**, **Move to top**, **Move to bottom**, **Select all mesh decals** and **Delete**. The labels say how many decals each one reaches. The properties panel shows the same actions. Copies are selected when they are made, so you can move them on together. One **Ctrl+Z** undoes a refresh of them all.
+
+### Folders
+
+Folders keep related decals together, such as a row of fasteners. Select decals, right-click and select **Move to new folder**. Type the folder's name straight away.
+
+A folder is a block in the stack of decals, like a layer group in Photoshop:
+
+- Its decals keep their draw orders together, so moving a decal into a folder can change what it draws over.
+- **Move up**, **Move down**, **Move to top** and **Move to bottom** on a folder move all its decals as one.
+- Its **Eye** hides or shows all its decals.
+- Click a folder to select all its decals.
+
+Right-click a decal for **Move to folder** and **Move out of folder**, and a folder for **Rename folder** and **Ungroup**, which removes the folder and keeps its decals. A new decal goes into the selected folder.
+
+![The Mesh decals folder with a folder of decals open](assets/images/mesh-decals-folders.png)
 
 ---
 
@@ -318,7 +396,9 @@ The **Mesh decals** folder's **Compile** section shows the **Status**. The copy 
 
 ## Compiling
 
-Compile as usual. Every visible mesh decal of the livery is built into one model, which the simulator merges with the aircraft, the same way as a [mesh livery's own model]({{ '/mesh-liveries.html' | relative_url }}). A livery can have both your own model and mesh decals.
+Compile as usual. Every visible mesh decal of the livery is built into one model, which the simulator merges with the aircraft, the same way as a [mesh livery's own model]({{ '/mesh-liveries.html' | relative_url }}). A livery can have both your own model and mesh decals. The progress bar shows the decals being prepared, which can take a while on a large aircraft.
+
+Decals that look the same are combined into fewer draw calls, so a livery with many decals, such as rows of fasteners, costs the simulator much less to draw. Decals that overlap still draw in the right order.
 
 Check the result in the simulator, and open the doors to confirm a decal across one moves with it.
 

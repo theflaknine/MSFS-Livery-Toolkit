@@ -7,7 +7,7 @@ nav_order: 3.2
 # Texture painting
 {: .no_toc }
 
-Texture Paint lets you paint your livery's textures inside the toolkit, on the flat texture or straight onto the aircraft in 3D. You get layers, masks and groups, a brush, line, fill and gradient, a clone stamp, selections, stripes drawn as curves, stickers and text. Your original images are never changed: the paint is kept as layers on top of them, and the compile uses the result.
+Texture Paint lets you paint your livery's textures inside the toolkit, on the flat texture or straight onto the aircraft in 3D. You get layers, masks and groups, a brush, line, fill and gradient, a clone stamp, selections, stripes drawn as curves, sprayed camouflage, stickers and text. Normal maps can be painted too. Your original images are never changed: the paint is kept as layers on top of them, and the compile uses the result.
 
 ![Texture Paint: the 2D texture on the left with its Layers strip, and the aircraft in 3D on the right with its Objects strip](assets/images/paint-overview.png)
 
@@ -34,7 +34,7 @@ The first time you open Texture Paint, a short guide, **How Texture Paint works*
 
 Only the textures you chose are painted; the rest of the aircraft is masked, so a stroke never strays onto them. A texture can be painted when:
 
-- **It is an albedo or composite texture.** Normal maps can't be painted.
+- **It is an albedo, composite or normal map texture.** A normal map comes in only when you choose it: choosing its albedo doesn't bring it. See [Normal maps](#normal-maps).
 - **It has an image.** Choose Generate placeholder or Extract from aircraft first.
 - **The aircraft is shown in the viewport.** Load the aircraft model first. Aircraft protected by the simulator have no 3D view of their own: import a [paint kit model]({{ '/workspace.html' | relative_url }}#paint-kit-models) to paint on instead.
 
@@ -73,7 +73,7 @@ Select either swatch to open the colour picker. It has a colour wheel, RGB and h
 
 ![The colour picker with recent colours and favourites](assets/images/paint-colours.png)
 
-On a composite texture or a layer mask, the pair becomes a pair of greys, and the picker shows a grey slider, a percentage and a row of fixed steps instead.
+On a composite texture or a layer mask, the pair becomes a pair of greys, and the picker shows a grey slider, a percentage and a row of fixed steps instead. On a normal map it becomes a pair of normals: see [Normal maps](#normal-maps).
 
 ### Mirror, Paint through and Lock to model
 
@@ -111,6 +111,7 @@ Hover a tool for its name, its key and what its modifiers do. Most tools are in 
 | [Move](#move) | V | 2D |
 | [Pen](#stripes) | P | 3D |
 | [Edit stripes](#stripes) | A | 3D |
+| [Camouflage](#camouflage) | C | 3D |
 | [Rectangle select](#selections) | M | 2D and 3D |
 | [Ellipse select](#selections) | Shift+M | 2D and 3D |
 | [Lasso](#selections) | L | 2D and 3D |
@@ -233,7 +234,7 @@ Click to take the colour under the pointer as the foreground, or **Alt+click** t
 
 ## Selections
 
-Paint only lands inside a selection. The brush, eraser, line, clone stamp, fill and gradient all stay inside it. Stickers, text and stripes aren't affected.
+Paint only lands inside a selection. The brush, eraser, line, clone stamp, fill and gradient all stay inside it. Stickers, text, stripes and camouflage aren't affected.
 
 | Tool | Key | How to use it |
 |---|---|---|
@@ -296,13 +297,13 @@ Every stroke, move and layer change is one **Ctrl+Z** step.
 
 ## The Objects strip
 
-The **Objects strip**, on the right of the 3D view, lists every stripe, sticker and text. Select one to edit its settings below the list. Each setting has an **i** beside it that explains it.
+The **Objects strip**, on the right of the 3D view, lists every stripe, sticker, text and camouflage. Select one to edit its settings below the list. Each setting has an **i** beside it that explains it.
 
 ![The Objects strip with a text selected and its settings below](assets/images/paint-objects.png)
 
 - The buttons under the list hold the selected object's own actions, then **Up**, **Down** and **Delete**. Up and Down move the object over or under its neighbour in every texture they share. You can also drag a row.
 - Right-click a row for **Rename**, **Duplicate** (**Ctrl+J**), **Rasterize** and **Delete**, and for text, **Copy style** and **Paste style**. **Rasterize** turns the object into ordinary layers you can paint on, and it can no longer be edited as an object.
-- An eye on a stripe's row hides or shows it.
+- An eye on a stripe's or a camouflage's row hides or shows it.
 - **Apply to** lists the textures the object paints. Clear one to stop the object at that texture's edge. A texture the object reaches that you aren't painting yet has **Add to painting**.
 
 Every object can also have a **Finish**: see [Finish](#finish).
@@ -350,6 +351,37 @@ Select a stripe in the Objects strip, or with Edit stripes, to see its settings.
 | **Mirror** | **Mirrored** also paints the mirror image across the centreline. **Mirror tolerance (cm)** is how far a mirrored point may move to land on the aircraft. Not needed with Paint through set to All. |
 | **Projection** | Projected stripes only: **Paint through**, **Align projection to view** and **Align view and edit**. |
 | **Apply to** | The textures the stripe paints. |
+
+---
+
+## Camouflage
+
+The **Camouflage** tool (**C**) sprays patches of colour onto the aircraft in 3D. The edge looks sprayed rather than brushed, with wobble, grain, spatter and a little change in lightness. Each camouflage is an object: one colour, made of as many strokes as you like, which merge into patches with one edge. You can go back to it at any time.
+
+![A camouflage sprayed on the aircraft, with its Look settings in the Objects strip](assets/images/paint-camouflage.png)
+
+1. Choose **Camouflage** (**C**) on the 3D toolbar. **Painting into**, in the options bar, shows what the next stroke goes into: the selected camouflage, or **New camouflage** in the foreground colour when none is selected.
+2. Drag on the aircraft to spray. The circle under the pointer shows how wide the stroke is. **Width (cm)** is the stroke's width on the aircraft, the same at any zoom, and **[** and **]** change it.
+3. Hold **Ctrl** and drag to remove paint from the selected camouflage, with the same sprayed edge.
+4. Select **Done**, on the bar under the options bar, to go back to Pick.
+
+![Spraying a camouflage stroke, then removing paint with Ctrl+drag](assets/images/paint-camouflage-spray.gif)
+
+A stroke joins the selected camouflage, whatever the foreground colour: the colour belongs to the camouflage, and you change it on its settings. To paint more into a camouflage, click it with the tool, or select its row in the Objects strip. **Esc**, or a click off the aircraft, clears the selection, so the next drag starts a new camouflage. A camouflage that crosses several textures paints them all. Camouflage doesn't follow Mirror, and the 2D panel doesn't paint while the tool is on.
+
+A large camouflage can take a moment to paint, and a ring shows over the 3D view while it works.
+
+### A camouflage's settings
+
+Select a camouflage in the Objects strip to see its settings. Each one has an **i** that explains it.
+
+| Section | Settings |
+|---|---|
+| **Colour** | The camouflage's colour. |
+| **Look** | **Edge width**, **Wobble** and **Wobble size**, **Grain** and **Grain size**, **Spatter**, **Spatter size** and **Spatter reach**, and **Lightness change** and **Change size**. **New seed**, in the section's heading, keeps the look and rolls a new random pattern. A new camouflage starts with the last look you changed. |
+| **Apply to** | The textures the camouflage paints. |
+
+Right-click a camouflage's row for **Edit camouflage**, which selects it and chooses the tool, **Rename**, **Rasterize** and **Delete camouflage**. In the Layers strip, a camouflage has a layer in each texture it paints. To keep a camouflage inside an area, add a mask to its layer, for example with **Add mask from selection**.
 
 ---
 
@@ -446,6 +478,20 @@ Choosing an albedo texture to paint brings its livery composite into the session
 
 ---
 
+## Normal maps
+
+A normal map in your livery can be painted too, mostly to flatten relief you don't want, such as panel lines where your livery has none.
+
+- **Add it first.** Only normal maps already in your livery can be painted: add the normal map with Add textures and extract it from the aircraft. Then choose it to paint, on its own or with other textures.
+- **The colour pair** becomes a pair of normals, edged in blue, both **Flat** by default. **D** sets both back to flat, and **X** swaps them. The picker shows the normal's values and a **Flat** button. To paint another normal, take it from the texture with the **Eyedropper**.
+- **Flattening**: the brush paints flat at its opacity, so a lower opacity flattens part of the way. The eraser on the layer brings the relief back.
+- **Tools**: the brush, eraser, line, fill, clone stamp, selections and eyedropper work on a normal map. The gradient and pattern don't. Stripes, stickers, text and camouflage keep painting the albedo. Layers on a normal map use the **Normal** blend mode only.
+- **Preview** shows the normal map on the aircraft unlit, in its own colours.
+
+![The normal colour pair, edged in blue, with its Flat button](assets/images/paint-normal-pair.png)
+
+---
+
 ## Keyboard shortcuts
 
 A tool key works in the view the pointer is over, or was last over.
@@ -459,9 +505,9 @@ A tool key works in the view the pointer is over, or was last over.
 | K, T | Sticker, Text |
 | M, Shift+M, L, Shift+L, W | Rectangle, Ellipse, Lasso, Polygon lasso, Magic wand (2D) |
 | V | Move (2D) |
-| P, A | Pen, Edit stripes (3D) |
-| [ and ] | Smaller and larger brush, sticker or text |
-| X, D | Swap colours, black and white |
+| P, A, C | Pen, Edit stripes, Camouflage (3D) |
+| [ and ] | Smaller and larger brush, sticker, text or camouflage stroke |
+| X, D | Swap colours, black and white (flat on a normal map) |
 | Y | Mirror on or off |
 | Ctrl+D, Ctrl+Shift+I | Clear the selection, invert it |
 | Shift+Backspace | Fill the selection, or the whole image |

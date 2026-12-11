@@ -158,13 +158,21 @@ Once your livery is added, its Textures folder lists every texture it repaints, 
 - **Extract from aircraft** and **Generate placeholder**, as above.
 - **Extract UV map** writes a wireframe of the texture's UV layout, taken from the aircraft's model, beside your PNG with `_UV` added to its name.
 - **Clear image** removes just the PNG while keeping the texture in your livery, so you can swap a placeholder for an extracted image or the other way round.
-- **Remove texture** takes the texture out of your livery and deletes its PNG.
+- **Remove texture** takes the texture out of your livery and deletes its PNG. The next compile removes its built files too.
 
 You are asked before anything is cleared or removed. **Right-click** any texture for the same actions without opening its properties. After Extract from aircraft, Generate placeholder or Clear image, the viewport updates by itself.
 
 ### Working on several textures at once
 
 Hold **Ctrl** to add individual textures to your selection, or **Shift** to select a run of them. The properties panel then shows how many are selected and the actions for all of them at once. When **Extract from aircraft** or **Clear image** runs on several textures, a report opens only if a texture was skipped or something else was used in its place, listing each one by its full name.
+
+### Extracted textures from earlier versions
+
+Before version 2.8, normal maps and composite textures were extracted incorrectly: in the simulator, normal maps showed far too strong and ambient occlusion too light, compared with the base aircraft's own textures. The toolkit finds these textures and marks them with a caution in the tree, on the texture, its livery and its Textures folder.
+
+- Select the livery and choose **Fix textures** to repair all of its affected textures, or select one texture and choose **Fix texture**. The Compile page offers **Fix textures** too.
+- The fix saves the image as a 16-bit PNG. Painted layers are kept.
+- If a texture still looks wrong and shows no caution, extract it or import it again.
 
 ### Splitting a composite into separate images
 
