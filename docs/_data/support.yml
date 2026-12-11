@@ -8,4 +8,4 @@ symbol: "£"
 donations: 125         # one-off Buy Me a Coffee donations to date, as paid by supporters
 supporters: 12
 coffee_url: https://buymeacoffee.com/flaknine
-changes: 1868  # commits at the last release (its build number); the release skill sets it
+changes: 2044  # commits at the last release (its build number); the release skill sets it

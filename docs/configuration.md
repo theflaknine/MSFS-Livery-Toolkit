@@ -22,7 +22,8 @@ The **Settings** page holds the settings the toolkit needs to find your aircraft
 ## Aircraft
 
 - **Aircraft source folders:** the folders scanned for base aircraft. Your MSFS Community folders are detected automatically, so there is no need to add them; **Detect Community folders** finds them again if needed. Add any other folder, such as an add-on linker location, with **Add folder...**. If MSFS 2020 is installed, **Add MSFS 2020 aircraft** adds the folders that hold its stock and Marketplace aircraft.
-- **Excluded texture keywords:** textures whose name or folder contains one of these words are left out of the texture list when you add a livery or add textures, to filter out textures livery artists rarely need, such as "tire" or "gauge". Edit the list as you need; **Restore defaults** puts it back.
+- **Excluded part keywords:** parts and textures whose name or folder contains one of these words are left out of texture lists and the 3D views. The defaults cover the cockpit, the cabin and their fittings, such as seats and gauges, and ground equipment, such as ground power units and wheel chocks. Add a word if one of these shows in the 3D view; **Restore defaults** puts the list back.
+- **Excluded texture keywords:** textures whose own name contains one of these words are left out of texture lists, for textures you rarely repaint, such as tyres, rivets and dirt. Only the texture's name is checked, never its folder, so the parts that use them still show in the 3D views. **Restore defaults** puts the list back.
 
 ## Projects and output
 
@@ -57,7 +58,7 @@ Textures are never cached, so extracting textures and rendering thumbnails for t
 
 ## Textures
 
-**Extract at full bit depth** extracts the rare 16-bit base textures as 16-bit PNGs, as the SDK recommends, instead of 8-bit. The files are larger. It is recommended to leave this option on.
+**Extract at full bit depth** extracts the rare 16-bit base textures, normal maps and composite textures as 16-bit PNGs, as the SDK recommends, instead of 8-bit. The files are larger. It is recommended to leave this option on.
 
 ## Sticker library
 
