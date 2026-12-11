@@ -358,14 +358,10 @@ Select a stripe in the Objects strip, or with Edit stripes, to see its settings.
 
 The **Camouflage** tool (**C**) sprays patches of colour onto the aircraft in 3D. The edge looks sprayed rather than brushed, with wobble, grain, spatter and a little change in lightness. Each camouflage is an object: one colour, made of as many strokes as you like, which merge into patches with one edge. You can go back to it at any time.
 
-![A camouflage sprayed on the aircraft, with its Look settings in the Objects strip](assets/images/paint-camouflage.png)
-
 1. Choose **Camouflage** (**C**) on the 3D toolbar. **Painting into**, in the options bar, shows what the next stroke goes into: the selected camouflage, or **New camouflage** in the foreground colour when none is selected.
 2. Drag on the aircraft to spray. The circle under the pointer shows how wide the stroke is. **Width (cm)** is the stroke's width on the aircraft, the same at any zoom, and **[** and **]** change it.
 3. Hold **Ctrl** and drag to remove paint from the selected camouflage, with the same sprayed edge.
 4. Select **Done**, on the bar under the options bar, to go back to Pick.
-
-![Spraying a camouflage stroke, then removing paint with Ctrl+drag](assets/images/paint-camouflage-spray.gif)
 
 A stroke joins the selected camouflage, whatever the foreground colour: the colour belongs to the camouflage, and you change it on its settings. To paint more into a camouflage, click it with the tool, or select its row in the Objects strip. **Esc**, or a click off the aircraft, clears the selection, so the next drag starts a new camouflage. A camouflage that crosses several textures paints them all. Camouflage doesn't follow Mirror, and the 2D panel doesn't paint while the tool is on.
 
@@ -487,8 +483,6 @@ A normal map in your livery can be painted too, mostly to flatten relief you don
 - **Flattening**: the brush paints flat at its opacity, so a lower opacity flattens part of the way. The eraser on the layer brings the relief back.
 - **Tools**: the brush, eraser, line, fill, clone stamp, selections and eyedropper work on a normal map. The gradient and pattern don't. Stripes, stickers, text and camouflage keep painting the albedo. Layers on a normal map use the **Normal** blend mode only.
 - **Preview** shows the normal map on the aircraft unlit, in its own colours.
-
-![The normal colour pair, edged in blue, with its Flat button](assets/images/paint-normal-pair.png)
 
 ---
 

@@ -104,8 +104,6 @@ Each map needs the artwork's proportions, and is resized to the artwork's size i
 
 A PNG decal you placed has the same two maps in the **Maps** section of its properties: **Comp map** and **Normal map**, each with **Add...**, then **Change...** and **Remove**. So a decal added from an image file doesn't have to go through the library first.
 
-![The Maps section of a placed PNG decal](assets/images/mesh-decals-maps.png)
-
 ### A placed decal and the library
 
 A decal placed from the library shows **From library** with the library decal's name on its properties, and three buttons:
@@ -195,8 +193,6 @@ A path needs at least 2 points. A new path starts with the last path's settings.
 
 While you draw, the aircraft's centre line is drawn on the skin, and a point close to it snaps onto it, with a red ring where it will land. Hold **Ctrl** to keep a point off it, or drag a point away to free it. A mirrored path that crosses the centre line, or ends on it, joins its other side smoothly there, as one arch. Make the point a **Sharp corner** for a mitred join, a V.
 
-![A path snapping to the centre line over the top of the fuselage](assets/images/mesh-path-centre-line.png)
-
 ### Editing points
 
 - **Edit points** (**A**) drags points, widths and the tangent handles, and never adds points.
@@ -230,8 +226,6 @@ While you draw, the aircraft's centre line is drawn on the skin, and a point clo
 
 A rounded rectangle puts a band of paint round a rounded rectangle on the aircraft, such as the outline of a painted-on door or hatch. You place it, then shape it on the aircraft until it matches.
 
-![A rounded rectangle round a door, with its dots showing](assets/images/mesh-decals-rounded-rectangle.png)
-
 1. In the **Mesh decals** folder, select **Add mesh decal...**, then **Rounded rectangle**.
 2. Click the aircraft where it should go. A new rounded rectangle starts with the last one's settings.
 
@@ -246,8 +240,6 @@ With the rounded rectangle selected, its outline shows on the skin with dots on 
 - **The round gold dots**, where a corner's curve meets each edge, set how far the curve reaches. **The gold diamond** on the curve sets its shape: towards the corner is squarer, away is rounder.
 - Hold **Ctrl** for whole centimetres. **Esc** cancels a drag, and each drag is one step for **Ctrl+Z**.
 
-![Bending an edge, then moving a corner](assets/images/mesh-decals-rounded-rectangle-bend.gif)
-
 Point at a dot and press **full stop** to fly to it and turn about it. Right-click the rounded rectangle and select **Reset to rectangle** to straighten bent edges and moved corners again.
 
 ### A rounded rectangle's properties
@@ -257,8 +249,6 @@ Point at a dot and press **full stop** to fly to it and turn about it. Right-cli
 - **Band**: **Position**, **Inside** or **Outside** the outline, the **Gap (mm)** between the outline and the band, the **Band width (cm)**, its **Colour** and **Draw order**.
 - **Outline**: an outline round the band, as on a [path](#a-paths-properties).
 - **Projects onto** with **Add parts**, and **Finish**, as for any mesh decal.
-
-![A rounded rectangle's properties](assets/images/mesh-decals-rounded-rectangle-sheet.png)
 
 **Copy to other side** and **Duplicate** work as for any mesh decal. A copy on the other side is the mirror image.
 
@@ -381,8 +371,6 @@ A folder is a block in the stack of decals, like a layer group in Photoshop:
 - Click a folder to select all its decals.
 
 Right-click a decal for **Move to folder** and **Move out of folder**, and a folder for **Rename folder** and **Ungroup**, which removes the folder and keeps its decals. A new decal goes into the selected folder.
-
-![The Mesh decals folder with a folder of decals open](assets/images/mesh-decals-folders.png)
 
 ---
 
