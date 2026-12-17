@@ -363,6 +363,8 @@ The **Camouflage** tool (**C**) sprays patches of colour onto the aircraft in 3D
 3. Hold **Ctrl** and drag to remove paint from the selected camouflage, with the same sprayed edge.
 4. Select **Done**, on the bar under the options bar, to go back to Pick.
 
+![Spraying a camouflage stroke, then removing paint with Ctrl+drag](assets/images/paint-camouflage-spray.gif)
+
 A stroke joins the selected camouflage, whatever the foreground colour: the colour belongs to the camouflage, and you change it on its settings. To paint more into a camouflage, click it with the tool, or select its row in the Objects strip. **Esc**, or a click off the aircraft, clears the selection, so the next drag starts a new camouflage. A camouflage that crosses several textures paints them all. Camouflage doesn't follow Mirror, and the 2D panel doesn't paint while the tool is on.
 
 A large camouflage can take a moment to paint, and a ring shows over the 3D view while it works.

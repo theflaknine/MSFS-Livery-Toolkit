@@ -378,6 +378,8 @@ A folder is a block in the stack of decals, like a layer group in Photoshop:
 
 Right-click a decal for **Move to folder** and **Move out of folder**, and a folder for **Rename folder** and **Ungroup**, which removes the folder and keeps its decals. A new decal goes into the selected folder.
 
+![The Mesh decals folder with two folders of decals open](assets/images/mesh-decals-folders.png)
+
 ---
 
 ## Stock aircraft
