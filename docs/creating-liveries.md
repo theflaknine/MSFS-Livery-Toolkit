@@ -25,7 +25,7 @@ A livery lives under its row in the [Workspace]({{ '/workspace.html' | relative_
 
 Select **Add new livery...**, the last row under the project. Adding a livery is a guided task in three steps, and the aircraft stays in 3D beside you the whole way. **Previous** and **Next** move between the steps without losing anything; **Esc** or the back arrow cancels.
 
-1. **Details and variant.** Title, ATC id, creator, paintkit path and, on modular aircraft, the configuration you are painting. The viewport shows that configuration as you choose it. Each livery in a project needs a title of its own: MSFS uses the title to tell liveries apart, so a title another livery in the project already uses is refused.
+1. **Details and variant.** Title, ATC id, creator, paintkit folder and, on modular aircraft, the configuration you are painting. The viewport shows that configuration as you choose it. Each livery in a project needs a title of its own: MSFS uses the title to tell liveries apart, so a title another livery in the project already uses is refused.
 2. **Textures.** Choose which of the aircraft's textures to repaint. See [Choosing textures](#choosing-textures).
 3. **Fallback** (optional). The viewport colours the aircraft by coverage, so you can see whether anything would turn pink. See [Texture fallbacks](#texture-fallbacks).
 
@@ -150,9 +150,9 @@ Once your livery is added, its Textures folder lists every texture it repaints, 
 {: .important }
 > **Your artwork is protected.** The tool never automatically overwrites an existing image file in your workspace. Neither a placeholder nor an extracted image will wipe out artwork you have already put there.
 
-**Select the Textures folder** for the livery-wide actions: **Add textures...**, **Generate placeholders** for every texture without an image, **Refresh**, **Open image folder**, and the **Paintkit path**.
+**Select the Textures folder** for the livery-wide actions: **Add textures...**, **Generate placeholders** for every texture without an image, **Open image folder**, and the **Paintkit folder**.
 
-**Select a texture** for its preview, its state (for example "not used" or a size that differs from the base aircraft's), its **Texture flags**, its **Image** and **Paint** sections, and its actions:
+**Select a texture** for its preview, its state (for example "not used" or a size that differs from the base aircraft's), its **Texture flags**, its **Artwork** and **Paint** sections, and its actions:
 
 - **Paint texture** starts [Texture painting]({{ '/texture-painting.html' | relative_url }}) on it.
 - **Extract from aircraft** and **Generate placeholder**, as above.
@@ -182,11 +182,11 @@ When you extract a composite from the base aircraft, you can also have those thr
 
 ### Linking to artwork made in another program
 
-A texture's **Image** section shows its base image and finds the Photoshop, Affinity, GIMP or Paint.NET file (`.psd`, `.afphoto`, `.af`, `.xcf`, `.pdn`) you paint it in. **Link a file...** chooses one yourself. A linked file is named by its type (for example "Linked PSD"); **Open** (or **Edit**, when the app knows the program) opens it, **Change...** picks a different file, and **Unlink** stops linking it, leaving the file itself alone. A file the app found by name can be unlinked too, and **Use** brings it back. Paint made with [Texture painting]({{ '/texture-painting.html' | relative_url }}) is listed in the **Paint** section below. The app looks for a linked file in this order:
+A texture's **Artwork** section shows its base image and finds the Photoshop, Affinity, GIMP or Paint.NET file (`.psd`, `.afphoto`, `.af`, `.xcf`, `.pdn`) you paint it in. **Link a file...** chooses one yourself. A linked file is named by its type (for example "Linked PSD"); **Open** (or **Edit**, when the app knows the program) opens it, **Change...** picks a different file, and **Unlink** stops linking it, leaving the file itself alone. A file the app found by name can be unlinked too, and **Use** brings it back. Paint made with [Texture painting]({{ '/texture-painting.html' | relative_url }}) is listed in the **Paint** section below. The app looks for a linked file in this order:
 
 1. **A file you chose for this texture** with **Link a file...** or **Change...**, in any folder. Useful when an aircraft's own paintkit files are not named like its textures.
-2. **A matching filename in the livery's Paintkit path**, set on the Textures folder. For a texture `FW190_EXTERIOR_1001_ALB.PNG`, the app finds `FW190_EXTERIOR_1001_ALB.psd`, `.afphoto`, `.af`, `.xcf` or `.pdn`. Files made by the [Paintkit Builder]({{ '/paintkit-builder.html' | relative_url }}) are found too, since it names its output `FW190_EXTERIOR_1001_ALB_Paintkit.psd`. A file named exactly after the texture wins over a `_Paintkit` one.
-3. **A matching filename beside the PNG**, when no Paintkit path is set.
+2. **A matching filename in the livery's Paintkit folder**, set on the Textures folder. For a texture `FW190_EXTERIOR_1001_ALB.PNG`, the app finds `FW190_EXTERIOR_1001_ALB.psd`, `.afphoto`, `.af`, `.xcf` or `.pdn`. Files made by the [Paintkit Builder]({{ '/paintkit-builder.html' | relative_url }}) are found too, since it names its output `FW190_EXTERIOR_1001_ALB_Paintkit.psd`. A file named exactly after the texture wins over a `_Paintkit` one.
+3. **A matching filename beside the PNG**, when no Paintkit folder is set.
 
 ### Seeing your paint in 3D
 

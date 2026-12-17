@@ -227,4 +227,4 @@ Adding a livery and adding textures are guided **tasks**. While one runs, the ta
 
 Status and warning messages float over the top right of the viewport, so nothing jumps as they appear. A success message closes itself after a few seconds (hover it to keep it). Warnings stay amber and errors red until you close them.
 
-Almost everything saves as you make the change: the project's details when you leave a box, fallbacks, availability tags once confirmed, registration numbers and textures straight away. The few settings that wait for you (Details, texture flags, the paintkit path and Availability) have their own Save button at the bottom of the properties panel, and **Ctrl+S** presses it for you.
+Almost everything saves as you make the change: the project's details when you leave a box, fallbacks, availability tags once confirmed, registration numbers and textures straight away. The few settings that wait for you (Details, texture flags, the paintkit folder and Availability) have their own Save button at the bottom of the properties panel, and **Ctrl+S** presses it for you.
