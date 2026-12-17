@@ -212,7 +212,7 @@ While you draw, the aircraft's centre line is drawn on the skin, and a point clo
   - **Mirrored** draws the same path on the other side of the aircraft. Each side stops at the centre line.
 - **Point**, in Draw Path: the selected point, with arrows either side to step through the points, its own **Width (cm)**, and **Sharp corner** for a point between two others. The path tapers between the points' widths.
 
-![A path's Shape and Point settings](assets/images/mesh-path-width.png)
+![A path's Shape section](assets/images/mesh-path-width.png)
 
 - **Outline**: select the check box on its heading for an outline, with its **Thickness (cm)**, its **Position** (**Inside**, **Centre** or **Outside** the path's edge) and its **Colour**.
 
