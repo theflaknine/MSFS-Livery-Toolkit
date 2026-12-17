@@ -193,6 +193,8 @@ A path needs at least 2 points. A new path starts with the last path's settings.
 
 While you draw, the aircraft's centre line is drawn on the skin, and a point close to it snaps onto it, with a red ring where it will land. Hold **Ctrl** to keep a point off it, or drag a point away to free it. A mirrored path that crosses the centre line, or ends on it, joins its other side smoothly there, as one arch. Make the point a **Sharp corner** for a mitred join, a V.
 
+![A path snapping to the centre line over the top of the fuselage](assets/images/mesh-path-centre-line.png)
+
 ### Editing points
 
 - **Edit points** (**A**) drags points, widths and the tangent handles, and never adds points.
