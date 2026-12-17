@@ -89,7 +89,7 @@ Select the livery's **Model** node in the [Workspace]({{ '/workspace.html' | rel
 
 ![The Model node selected: export folders, file checks and parent node checks on the right, and the livery's model drawn on the aircraft](assets/images/mesh-model-node.png)
 
-**Export folders** shows two folders, each with an **Open** button:
+The **Model merging** section (**Model attachment** on an aircraft that takes attachments) shows two folders, each with an **Open** button:
 
 - **Model**: export the `.gltf` and its `.bin` here.
 - **Textures**: where your model's textures must already be **before** you export. See below.

@@ -284,7 +284,7 @@ The **Layers strip** is the column on the right of the 2D panel. Below the list 
 
 ![The Layers strip with a masked layer, a group and the locked Base layer](assets/images/paint-layers.png)
 
-- **Layers.** Add, delete, show and hide them, and give each its own opacity and blend mode: **Normal**, **Multiply**, **Screen** or **Overlay**. Click a layer's thumbnail to paint on it. Copy a layer's pixels with **Ctrl+C** and paste an image as a new layer with **Ctrl+V**. **Drag** a row to reorder it, or use the up and down buttons. Right-click a layer for **Add mask**, **Add hide-all mask**, **Add mask from selection** and **Add to new group**.
+- **Layers.** Add, delete, show and hide them, and give each its own opacity and blend mode: **Normal**, **Multiply**, **Screen** or **Overlay**. Click a layer's thumbnail to paint on it. Copy a layer's pixels with **Ctrl+C** and paste an image as a new layer with **Ctrl+V**. **Drag** a row to reorder it, or use the up and down buttons. Right-click a layer for **Add mask**, **Add hide-all mask**, **Add mask from selection**, **Add to new group** and **Delete layer**.
 - **Masks.** A mask hides part of a layer without erasing anything. Paint white to show and black to hide. **Alt+click** the mask button to start with the whole layer hidden. Click a mask's thumbnail to paint on the mask; a **MASK** badge shows above the 2D panel while you do. **Shift+click** it to turn the mask off or on, **Alt+click** it to see the mask on its own, and **Ctrl+click** it to turn the mask into a selection (**Shift** adds, **Alt** subtracts, both intersect). **Ctrl+I** inverts the mask. Right-click a mask for **Invert mask**, **Apply mask** and **Delete mask**.
 - **Groups.** Put layers in a group to move, hide or mask them together. **Ctrl+G** puts the selected layer in a new group and **Ctrl+Shift+G** ungroups it, or drag layers into a group. A mask on a group applies to everything inside it. A new group's blend mode is **Pass through**, so its layers mix with what is below as if they weren't grouped. Right-click a group for **Ungroup**, **Delete group** (its layers stay) and **Delete group and contents**.
 - **UV map.** The first row of the strip is the texture's UV layout, shown as a guide over the texture. It is never painted, saved or compiled. Its eye shows or hides it, and its options set its **Opacity** and a **Dark outline, for light textures**.
@@ -297,11 +297,12 @@ Every stroke, move and layer change is one **Ctrl+Z** step.
 
 ## The Objects strip
 
-The **Objects strip**, on the right of the 3D view, lists every stripe, sticker, text and camouflage. Select one to edit its settings below the list. Each setting has an **i** beside it that explains it.
+The **Objects strip**, on the right of the 3D view, lists every stripe, sticker, text and camouflage. Select one to edit its settings below the list. To rename it, edit its name at the top of its settings. Each setting has an **i** beside it that explains it. Drag the strip's left edge to make it wider; the app remembers the width.
 
 ![The Objects strip with a text selected and its settings below](assets/images/paint-objects.png)
 
-- The buttons under the list hold the selected object's own actions, then **Up**, **Down** and **Delete**. Up and Down move the object over or under its neighbour in every texture they share. You can also drag a row.
+- The buttons beside the object's name hold its own actions, such as **Duplicate** and **Delete**.
+- **Up** and **Down**, under the list, move the object over or under its neighbour in every texture they share. You can also drag a row.
 - Right-click a row for **Rename**, **Duplicate** (**Ctrl+J**), **Rasterize** and **Delete**, and for text, **Copy style** and **Paste style**. **Rasterize** turns the object into ordinary layers you can paint on, and it can no longer be edited as an object.
 - An eye on a stripe's or a camouflage's row hides or shows it.
 - **Apply to** lists the textures the object paints. Clear one to stop the object at that texture's edge. A texture the object reaches that you aren't painting yet has **Add to painting**.
@@ -342,15 +343,14 @@ Select a stripe in the Objects strip, or with Edit stripes, to see its settings.
 
 | Section | Settings |
 |---|---|
-| **Width** | **All points (cm)** sets the width of every point at once. It is blank when the points differ. |
-| **Point** | The selected point, with **Previous** and **Next** to step through them, its own **Width (cm)**, and **Sharp corner** for a point between two others. |
-| **Ends** | **Start** and **End**: **Square**, **Round**, **Pointed** (a true taper), **Triangular** or **Forked** (a V notch). New stripes start with the ends of the last one. |
+| **Shape** | **Width (cm)** sets the width of every point at once. It is blank when the points differ. **Mirrored** also paints the mirror image across the centreline, not needed with Paint through set to All; **Mirror tolerance (cm)** is how far a mirrored point may move to land on the aircraft. |
+| **Point** | The selected point, with arrows either side to step through them, its own **Width (cm)**, and **Sharp corner** for a point between two others. |
 | **Fill** | **Type**: **Colour**, with its colour and opacity, or **Gradient**, with a gradient editor as the [Gradient tool's](#gradient) and **Direction**: **Along** runs from start to end, **Across** from edge to edge. |
-| **Outline** | Switch it on for an outline, with its **Thickness (cm)**, **Position** (**Inside**, **Centre** or **Outside** the stripe's edge) and **Colour**. |
+| **Outline** | Select the check box on its heading for an outline, with its **Thickness (cm)**, **Position** (**Inside**, **Centre** or **Outside** the stripe's edge) and **Colour**. |
 | **Finish** | See [Finish](#finish). |
-| **Mirror** | **Mirrored** also paints the mirror image across the centreline. **Mirror tolerance (cm)** is how far a mirrored point may move to land on the aircraft. Not needed with Paint through set to All. |
-| **Projection** | Projected stripes only: **Paint through**, **Align projection to view** and **Align view and edit**. |
 | **Apply to** | The textures the stripe paints. |
+| **Ends** | **Start** and **End**: **Square**, **Round**, **Pointed** (a true taper), **Triangular** or **Forked** (a V notch). New stripes start with the ends of the last one. |
+| **Projection** | Projected stripes only: **Paint through**, with **Align projection to view** and **Align view and edit** on its heading. |
 
 ---
 
@@ -374,7 +374,7 @@ Select a camouflage in the Objects strip to see its settings. Each one has an **
 | Section | Settings |
 |---|---|
 | **Colour** | The camouflage's colour. |
-| **Look** | **Edge width**, **Wobble** and **Wobble size**, **Grain** and **Grain size**, **Spatter**, **Spatter size** and **Spatter reach**, and **Lightness change** and **Change size**. **New seed**, in the section's heading, keeps the look and rolls a new random pattern. A new camouflage starts with the last look you changed. |
+| **Spray style** | **Edge width**, **Wobble** and **Wobble size**, **Grain** and **Grain size**, **Spatter**, **Spatter size** and **Spatter reach**, and **Lightness change** and **Change size**. **New seed**, in the section's heading, keeps the look and rolls a new random pattern. A new camouflage starts with the last look you changed. |
 | **Apply to** | The textures the camouflage paints. |
 
 Right-click a camouflage's row for **Edit camouflage**, which selects it and chooses the tool, **Rename**, **Rasterize** and **Delete camouflage**. In the Layers strip, a camouflage has a layer in each texture it paints. To keep a camouflage inside an area, add a mask to its layer, for example with **Add mask from selection**.
@@ -400,6 +400,8 @@ For a registration number the simulator sets for each aircraft, use [Registratio
 Before you click, **Ctrl+wheel** or **[** and **]** change the height, **Shift+wheel** turns the text by 15 degrees and **Ctrl+Shift+wheel** by 1 degree.
 
 To change a text later, select it with Pick or in the Objects strip. Its settings have the same values, plus **Opacity**. You can move it with Pick, size it with Ctrl+wheel, and turn it with Shift+wheel, or use its [handles](#handles-on-stickers-and-text). Resizing a text changes its letter height.
+
+The buttons beside a text's name are **Format painter**, **Copy style**, **Paste style**, **Duplicate** and **Delete text**:
 
 - **Copy style** and **Paste style** give another text the same font, spacing, skew, colours, outline and opacity.
 - **Format painter** does the same in one step: select it, then click the text to change in the Objects list.
@@ -432,7 +434,7 @@ The Sticker tool's options are for the next sticker:
 | **Mirror** | 3D only. Also places a true reflection on the other side of the aircraft. The image reads backwards there, so leave it off for lettering. |
 | **Projection** | 3D only. **Surface** lays the image along the surface under the pointer, the same from any angle. **View** projects it along your line of sight, so it stretches on a slanted surface. |
 
-To change a placed sticker, select it with Pick or in the Objects strip. You can drag it with Pick or use its [handles](#handles-on-stickers-and-text), and its settings have the same values plus **Replace from library**, which puts the image selected in the library in its place. A sticker follows its part if the model changes.
+To change a placed sticker, select it with Pick or in the Objects strip. You can drag it with Pick or use its [handles](#handles-on-stickers-and-text), and its settings have the same values plus **Replace from library**, on the **Artwork** section's heading, which puts the image selected in the library in its place. A sticker follows its part if the model changes.
 
 By default the library is the folder `Documents\MSFS Livery Toolkit\Stickers`. It is an ordinary folder, so you can add, rename and share images in Explorer. Change its location in [Settings]({{ '/configuration.html' | relative_url }}#sticker-library). Only images you add are stored there; Add from URL is the one place Texture Paint uses the network, and only when you ask. See [Trust & safety]({{ '/trust-and-safety.html' | relative_url }}#does-it-phone-home).
 

@@ -114,7 +114,7 @@ When you add a livery to a modular aircraft, the app offers a curated list of co
 
 If the aircraft uses no tags at all, leave the field blank. The app tells you so rather than suggesting something that would hide your livery under every configuration.
 
-**Changing this later:** the **Availability** node changes which configurations a livery appears under, without deleting and re-adding it, which would also delete its artwork. Select **Save availability** when you are done. Narrowing the configurations does not delete any textures, even ones only used by configurations you removed. Those stay in your livery, dimmed and marked **not used**, in case you widen the availability again later.
+**Changing this later:** the **Availability** node changes which configurations a livery appears under, without deleting and re-adding it, which would also delete its artwork. Select **Save availability** when you are done, or **Revert** to start again. If you go to another row with a change not saved, the app asks whether to save it. Narrowing the configurations does not delete any textures, even ones only used by configurations you removed. Those stay in your livery, dimmed and marked **not used**, in case you widen the availability again later.
 
 If a livery's tags do not match any configuration the aircraft offers, the app tells you, and so does the build screen. This does not block compiling, but such a livery would never appear in the simulator.
 
@@ -132,7 +132,7 @@ The toolkit classifies each texture using the official SDK **metadata** from the
 | **Emissive** | Self-illuminated areas such as instruments. |
 | **Decal / Transparent** | An overlay layer that relies on an alpha channel. Often used for higher resolution areas of local detail such as placards, logos or text. |
 
-**Compile flags** tell the SDK texture compiler how to process each image (high-quality compression, alpha preservation, mipmaps, and so on). They are in each texture's **Texture flags** section. By default the toolkit matches the exact flags the original aircraft developers used. Change anything and a marker appears beside it with a **Reset**, and **Reset to base** at the bottom of the panel puts every flag back. Select **Save flags**, or press **Ctrl+S**, to keep your changes.
+**Compile flags** tell the SDK texture compiler how to process each image (high-quality compression, alpha preservation, mipmaps, and so on). They are in each texture's **Texture flags** section, folded at the bottom of its properties. By default the toolkit matches the exact flags the original aircraft developers used. Change anything and a marker appears beside it with a **Reset**, and **Reset to base**, on the section's heading, puts every flag back. A change is saved as you make it, and **Ctrl+Z** undoes it.
 
 ---
 
@@ -164,7 +164,7 @@ You are asked before anything is cleared or removed. **Right-click** any texture
 
 ### Working on several textures at once
 
-Hold **Ctrl** to add individual textures to your selection, or **Shift** to select a run of them. The properties panel then shows how many are selected and the actions for all of them at once. When **Extract from aircraft** or **Clear image** runs on several textures, a report opens only if a texture was skipped or something else was used in its place, listing each one by its full name.
+Hold **Ctrl** to add individual textures to your selection, or **Shift** to select a run of them. The properties panel then shows how many are selected, with the actions for all of them at the top, each saying how many textures it reaches. When **Extract from aircraft** or **Clear image** runs on several textures, a report opens only if a texture was skipped or something else was used in its place, listing each one by its full name.
 
 ### Extracted textures from earlier versions
 
@@ -240,7 +240,9 @@ Not every monolithic aircraft can show a livery's own registration, and the node
 
 ## Details
 
-The **Details** node lists every field of the livery's `[fltsim.N]` section (monolithic) or `livery.cfg` (modular) that the simulator supports: title, ATC id, callsign and more, in the file's own order. Fields that differ from the base aircraft are marked and can be put back with **Reset**. A few are set by the toolkit and shown for reference only. Select **Save details**, or press **Ctrl+S**, to keep your changes.
+The **Details** node lists every field of the livery's `[fltsim.N]` section (monolithic) or `livery.cfg` (modular) that the simulator supports: title, ATC id, callsign and more, in the file's own order. On a monolithic aircraft the everyday fields are under **Common**, and the rest under **More fields**, folded. Fields that differ from the base aircraft are marked and can be put back with **Reset**. A few are set by the toolkit and shown for reference only.
+
+Each field is saved when you leave it, and **Ctrl+Z** undoes it. A blank title or ATC id, or a title another livery in the project already uses, is refused, and the saved value comes back.
 
 ---
 
@@ -250,7 +252,7 @@ MSFS shows your livery in its aircraft selection screens using a small set of th
 
 ### Render thumbnails
 
-**Render thumbnails** draws your livery on the aircraft and writes every thumbnail file MSFS expects, so you do not have to capture them in the simulator's Developer Mode.
+**Render thumbnails**, at the top of the Thumbnails node's properties, draws your livery on the aircraft and writes every thumbnail file MSFS expects, so you do not have to capture them in the simulator's Developer Mode.
 
 - It writes exactly the files your sim generation needs, at the right sizes, with a transparent background on the ones that need it.
 - It uses **your** paint. Anything you have not painted yet falls back to the base aircraft's own textures, so a half-finished livery still gives you a useful picture.

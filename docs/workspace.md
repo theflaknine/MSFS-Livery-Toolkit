@@ -20,17 +20,18 @@ Everything you do with a project happens on one page, the **Workspace**: your pr
 
 Everything in the project is one tree:
 
-- **The project** at the top. Select it to edit the project's title and its package details, the fields that go into `manifest.json`. They save as soon as you leave each box, and the app re-reads `manifest.json` first, so an edit you made to that file by hand is never overwritten.
+- **The project** at the top. Select it to rename the project in its title, and to edit its **Package** details, the fields that go into `manifest.json`. They save as soon as you leave each box, and the app re-reads `manifest.json` first, so an edit you made to that file by hand is never overwritten. Its **Liveries** section lists every livery: click a name to load it, use the buttons on its line to duplicate or delete it, or select **Add new livery** on the section's heading.
 - **Each livery** below it. One livery is *loaded* at a time: it is the one you are working on, the one drawn in the viewport, and it is marked by an accent bar down the left edge of its rows. Double-click another livery, or right-click it and choose **Load livery**, to switch.
 - **Under the loaded livery**, one node for each part of a livery:
   - **Aircraft model**: every part of the aircraft, with controls to hide parts from the preview and from your thumbnails. See [The viewport](#the-viewport).
   - **Aircraft animations**: saved poses of the aircraft's own animations, such as gear down, controls centred or canopy open. Select a pose to show it in the viewport. Poses belong to the aircraft, so every livery and project on it shares them. The **?** in the sheet's header opens **How poses work**, a short guide.
+  - **Reference images**: drawings of the aircraft to line your markings up against. See [Reference images](#reference-images).
   - **Model**: your own 3D model, if the livery has one, and its **Mesh decals** folder. See [Mesh liveries]({{ '/mesh-liveries.html' | relative_url }}) and [Mesh decals]({{ '/mesh-decals.html' | relative_url }}).
   - **Textures**: one row per texture, each with a small thumbnail of your artwork. Hover a row for a larger preview. See [Creating liveries]({{ '/creating-liveries.html' | relative_url }}).
   - **Thumbnails**, **Registration number**, **Details** and **Availability**.
 - **Add new livery...** is always the last row under the project, and **Add textures...** the last row in every Textures folder.
 
-Select any row and its properties appear on the right. Right-click it for everything you can do with it. To rename a mesh decal or a pose, click its name again after a moment, press **F2**, or select **Rename** on its menu. Icons are coloured by type, the way Blender colours its outliner; if you prefer plain icons, turn on **Monochrome icons** in [Settings]({{ '/configuration.html' | relative_url }}).
+Select any row and its properties appear on the right, with the name at the top and the row's main actions as buttons beside it. Sections you rarely need, such as **Advanced**, start folded, and the app remembers which ones you open. Right-click a row for everything you can do with it. To rename a livery, a project, a mesh decal or a pose, edit its name at the top of its properties. A mesh decal or a pose can also be renamed in the tree: click its name again after a moment, press **F2**, or select **Rename** on its menu. Icons are coloured by type, the way Blender colours its outliner; if you prefer plain icons, turn on **Monochrome icons** in [Settings]({{ '/configuration.html' | relative_url }}).
 
 Opening a project takes you back to the row you last had selected, or to the loaded livery's Textures folder. A project with no liveries yet goes straight into adding one.
 
@@ -46,7 +47,7 @@ Folder paths shown in the properties panel also have their own **Copy** and **Op
 
 ### Duplicating a livery
 
-Right-click a livery and select **Duplicate livery...**, then choose what kind of copy:
+Right-click a livery and select **Duplicate livery...**, or use the same button at the top of its properties, then choose what kind of copy:
 
 - **Full copy:** copies the textures. The two liveries are independent from then on.
 - **Share this livery's textures:** the copy has no textures of its own and uses this livery's through its fallback, such as for a second registration on the same paint scheme.
@@ -55,7 +56,7 @@ Give the copy a **Name** that no other livery in the project uses, and a **Regis
 
 ### Deleting a livery
 
-**Delete livery...** is the last item when you right-click a livery, behind a red confirmation. It removes the livery from the project, deletes its built folder and deletes its source artwork.
+**Delete livery...** is the last item when you right-click a livery, and a button at the top of its properties, behind a red confirmation. It removes the livery from the project, deletes its built folder and deletes its source artwork.
 
 If other liveries use its textures through their fallback, the confirmation names them, because they would show the base aircraft's textures in their place. **Copy textures and delete** copies the textures into those liveries first, **Delete only** deletes it as it is, and **Cancel** keeps it.
 
@@ -123,6 +124,14 @@ Glass is drawn see-through and glossy in every view, so windows never hide the c
 {: .note }
 > Parts your livery does not repaint are shown in plain grey, not in the aircraft's own paintwork. In the simulator those parts fall back to the base aircraft's textures, so the preview answers "where does my paint land, and is it the right way up" rather than "what will this aircraft look like on the ramp".
 
+### The navigation triad
+
+The triad in the bottom right corner of the viewport turns the view to a standard side. A faint aircraft at its centre shows which way the aircraft faces.
+
+- **Click a circle** to look from that side. Click the circle that already faces you for the opposite view.
+- **Drag** the triad to turn the view.
+- **Right-click** it to choose its **Labels**, **Axes (X, Y, Z)** or **Aircraft sides (F, B, L, R, U, D)**, to go to **Front**, **Back**, **Left side**, **Right side**, **Top**, **Bottom** or the **Opposite view**, and to switch between **Perspective** and **Orthographic**. The menu shows each view's number pad key.
+
 ### The breadcrumb
 
 When you select a part, a row of arrow-shaped chips appears at the top of the viewport showing where it sits: the part, the node it hangs from, its model file and the aircraft.
@@ -140,6 +149,20 @@ When you select a part, a row of arrow-shaped chips appears at the top of the vi
 
 ![Find in aircraft model, with several matching parts outlined in the viewport](assets/images/find-in-model.png)
 
+### Reference images
+
+A reference image is a drawing of the aircraft from one side, such as a page of a painting guide, shown in the viewport to line your markings up against. It is never painted onto the aircraft and never goes into the livery.
+
+1. Right-click **Reference images** under the livery and select **Add reference image**, then the view it shows: **Front**, **Back**, **Left side**, **Right side**, **Top** or **Bottom**. Pick a PNG, JPEG or WebP file. Each view takes one image.
+2. Right-click the image's row and select **Align to aircraft**. The view turns to the image. Click a point on the image, then the same point on the aircraft, such as the tip of the spinner. Do the same with a second point far from the first, such as the tip of the rudder. The image is scaled, turned and moved to match. **Esc** cancels.
+
+A reference image shows only in the orthographic view, looking straight along its side; turn to it with the [triad](#the-navigation-triad) or the number pad. It shows in Texture Paint too. Clicks go through it to the aircraft, so it never gets in the way of painting or placing decals.
+
+- **The image's properties**: **View**, **Position** (**In front of the aircraft** or **Behind the aircraft**), **Flip**, and for fine adjustment **Width (metres)**, **Rotation (degrees)**, **Horizontal offset (metres)** and **Vertical offset (metres)**. The buttons at the top are **Align view to image**, **Align to aircraft**, **Replace image file...** and **Remove reference image**.
+- **Show or hide them all** with the reference images button on the viewport's toolbar, beside **Projection**. Its arrow sets their **Opacity**. The button shows only when the livery has a reference image. The **Eye** on the Reference images row does the same, and the Eye on an image's row hides that one.
+
+The app keeps a link to your file, not a copy. If the file moves, the image's properties say **File not found.**, with **Locate file**.
+
 ---
 
 ## Paint kit models
@@ -149,7 +172,7 @@ An aircraft the simulator protects has no 3D view of its own. If its developer p
 ![The padlock prompt with Import model...](assets/images/workspace-paint-kit-import.png)
 
 1. Select **Import model...** on the viewport's padlock prompt, and pick the kit's model: glTF, GLB or FBX.
-2. A **Paint kit model** row appears under the aircraft's row, above the liveries. Its **File** section shows the path, with **Replace...** and **Remove**.
+2. A **Paint kit model** row appears under the aircraft's row, above the liveries. Its properties show the file's path, with **Replace...** and **Remove** at the top.
 3. **Kit materials** lists the kit's materials that have no match among the aircraft's textures, and any you changed, with how many were **Matched by name**. Choose a texture for each one that needs it.
 
 ![The Paint kit model row and its Kit materials](assets/images/workspace-paint-kit-model.png)
@@ -227,4 +250,4 @@ Adding a livery and adding textures are guided **tasks**. While one runs, the ta
 
 Status and warning messages float over the top right of the viewport, so nothing jumps as they appear. A success message closes itself after a few seconds (hover it to keep it). Warnings stay amber and errors red until you close them.
 
-Almost everything saves as you make the change: the project's details when you leave a box, fallbacks, availability tags once confirmed, registration numbers and textures straight away. The few settings that wait for you (Details, texture flags, the paintkit folder and Availability) have their own Save button at the bottom of the properties panel, and **Ctrl+S** presses it for you.
+Almost everything saves as you make the change: the project's details and a livery's Details when you leave a box, texture flags, the paintkit folder, fallbacks, registration numbers and textures straight away. While a livery's or the project's settings are selected, **Ctrl+Z** undoes the last of these changes. **Availability** is the one that waits for you: select **Save availability** at the bottom of its properties, and the app asks before you leave it with a change not saved.
