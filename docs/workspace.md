@@ -135,6 +135,8 @@ The triad in the bottom right corner of the viewport turns the view to a standar
 - **Drag** the triad to turn the view.
 - **Right-click** it to choose its **Labels**, **Axes (X, Y, Z)** or **Aircraft sides (F, B, L, R, U, D)**, to go to **Front**, **Back**, **Left side**, **Right side**, **Top**, **Bottom** or the **Opposite view**, and to switch between **Perspective** and **Orthographic**. The menu shows each view's number pad key.
 
+![The navigation triad and its right-click menu](assets/images/viewport-triad.png)
+
 ### The breadcrumb
 
 When you select a part, a row of arrow-shaped chips appears at the top of the viewport showing where it sits: the part, the node it hangs from, its model file and the aircraft.
