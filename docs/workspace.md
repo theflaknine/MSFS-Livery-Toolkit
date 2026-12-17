@@ -163,6 +163,8 @@ A reference image is a drawing of the aircraft from one side, such as a page of 
 
 A reference image shows only in the orthographic view, looking straight along its side; turn to it with the [triad](#the-navigation-triad) or the number pad. It shows in Texture Paint too. Clicks go through it to the aircraft, so it never gets in the way of painting or placing decals.
 
+![A left side reference image in front of the aircraft in the orthographic view, with the reference images button on the toolbar beside Projection](assets/images/viewport-reference-image.png)
+
 ![A reference image's properties: its preview and its Placement section](assets/images/reference-image-sheet.png)
 
 - **The image's properties**: **View**, **Position** (**In front of the aircraft** or **Behind the aircraft**), **Flip**, and for fine adjustment **Width (metres)**, **Rotation (degrees)**, **Horizontal offset (metres)** and **Vertical offset (metres)**. The buttons at the top are **Align view to image**, **Align to aircraft**, **Replace image file...** and **Remove reference image**.
