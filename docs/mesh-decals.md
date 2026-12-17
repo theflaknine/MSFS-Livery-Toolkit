@@ -169,7 +169,7 @@ In the drawing view, the wheel zooms, a right or middle drag pans, and **Ctrl** 
 - **Part scope** lists the parts the area covers: the parts your points land on, and their twins on the other side. In the area's properties, select **Add parts** on the right of the **Part scope** heading, then click parts on the aircraft to add or remove them. An **Adding parts** bar shows at the top of the viewport until you select **Done** or press **Esc**. **Show all parts** in the drawing view shows the parts the area isn't on as well.
 - The area's **Fill** section holds its **Colour**, which shares Texture Paint's recent colours and favourites, with **Flip fill** on its heading. **Finish** works as for any mesh decal (see below), and **Draw order** is under **Advanced**.
 
-![An area's properties: its Fill, Finish, Part scope and Advanced sections](assets/images/mesh-decals-area-sheet.png)
+![An area along the underside of the aircraft, with its properties: Fill, Finish, Part scope and Advanced](assets/images/mesh-decal-area.png)
 
 {: .note }
 > Areas are designed round a single fuselage. On a twin-boom aircraft or a flying wing, an area may come out partly drawn, or not at all, so check it in the 3D view before compiling.
