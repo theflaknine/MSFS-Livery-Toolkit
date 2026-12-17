@@ -363,9 +363,9 @@ The **Eye** on a decal's row hides it in the viewport and leaves it out of the b
 
 ### Selecting several
 
-**Ctrl+click** decals in the tree, or **Ctrl+click** them in the 3D view, to add them to the selection or take them out. **Shift+click** a row to select a run of them. Start with a plain click on one decal. Image, text and library decals can be selected together; areas, paths and rounded rectangles can't.
+**Ctrl+click** decals in the tree, or **Ctrl+click** them in the 3D view, to add them to the selection or take them out. **Shift+click** a row to select a run of them. Start with a plain click on one decal. Decals of any kind can be selected together. A selection with an area, a path or a rounded rectangle in it offers only the folder actions: **Move to new folder**, **Move to folder**, and **Move out of folder** when they are in one.
 
-Right-click any selected decal, in the tree or the 3D view, for what works on all of them: **Refresh from library**, **Duplicate**, **Copy to other side**, **Move to top**, **Move to bottom**, **Select all mesh decals** and **Delete**. The labels say how many decals each one reaches. The properties panel shows the same actions at the top, and the settings every one of them has: **Width**, **Rotation**, **Flip** and **Lock in the 3D view**, and **Colour**, **Roughness** and **Metallic** in **Finish**. A setting that differs between them shows **Mixed**, and a change sets it on all of them. Copies are selected when they are made, so you can move them on together. One **Ctrl+Z** undoes a change or a refresh of them all.
+With only image, text and library decals selected, right-click any of them, in the tree or the 3D view, for what works on all of them: **Refresh from library**, **Duplicate**, **Copy to other side**, **Move to top**, **Move to bottom**, **Select all mesh decals** and **Delete**. The labels say how many decals each one reaches. The properties panel shows the same actions at the top, and the settings every one of them has: **Width**, **Rotation**, **Flip** and **Lock in the 3D view**, and **Colour**, **Roughness** and **Metallic** in **Finish**. A setting that differs between them shows **Mixed**, and a change sets it on all of them. Copies are selected when they are made, so you can move them on together. One **Ctrl+Z** undoes a change or a refresh of them all.
 
 ### Folders
 
