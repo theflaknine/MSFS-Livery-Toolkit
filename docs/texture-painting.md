@@ -358,6 +358,8 @@ Select a stripe in the Objects strip, or with Edit stripes, to see its settings.
 
 The **Camouflage** tool (**C**) sprays patches of colour onto the aircraft in 3D. The edge looks sprayed rather than brushed, with wobble, grain, spatter and a little change in lightness. Each camouflage is an object: one colour, made of as many strokes as you like, which merge into patches with one edge. You can go back to it at any time.
 
+![A camouflage sprayed on the aircraft, with its Colour and Spray style in the Objects strip](assets/images/paint-camouflage.png)
+
 1. Choose **Camouflage** (**C**) on the 3D toolbar. **Painting into**, in the options bar, shows what the next stroke goes into: the selected camouflage, or **New camouflage** in the foreground colour when none is selected.
 2. Drag on the aircraft to spray. The circle under the pointer shows how wide the stroke is. **Width (cm)** is the stroke's width on the aircraft, the same at any zoom, and **[** and **]** change it.
 3. Hold **Ctrl** and drag to remove paint from the selected camouflage, with the same sprayed edge.
