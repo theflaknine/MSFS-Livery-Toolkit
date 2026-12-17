@@ -228,6 +228,8 @@ While you draw, the aircraft's centre line is drawn on the skin, and a point clo
 
 A rounded rectangle puts a band of paint round a rounded rectangle on the aircraft, such as the outline of a painted-on door or hatch. You place it, then shape it on the aircraft until it matches.
 
+![A rounded rectangle round a door, selected, with its dots and its properties](assets/images/mesh-decals-rounded-rectangle.png)
+
 1. In the **Mesh decals** folder, select **Add mesh decal...**, then **Rounded rectangle**.
 2. Click the aircraft where it should go. A new rounded rectangle starts with the last one's settings.
 
@@ -241,6 +243,8 @@ With the rounded rectangle selected, its outline shows on the skin with dots on 
 - **A white square** at each corner moves that corner freely, such as for a sloped door top. Hold **Shift** to move it straight across or straight up.
 - **The round gold dots**, where a corner's curve meets each edge, set how far the curve reaches. **The gold diamond** on the curve sets its shape: towards the corner is squarer, away is rounder.
 - Hold **Ctrl** for whole centimetres. **Esc** cancels a drag, and each drag is one step for **Ctrl+Z**.
+
+![Bending an edge, then moving a corner](assets/images/mesh-decals-rounded-rectangle-bend.gif)
 
 Point at a dot and press **full stop** to fly to it and turn about it. Right-click the rounded rectangle and select **Reset to rectangle** to straighten bent edges and moved corners again.
 
