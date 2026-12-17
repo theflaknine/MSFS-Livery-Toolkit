@@ -170,6 +170,8 @@ A reference image shows only in the orthographic view, looking straight along it
 - **The image's properties**: **View**, **Position** (**In front of the aircraft** or **Behind the aircraft**), **Flip**, and for fine adjustment **Width (metres)**, **Rotation (degrees)**, **Horizontal offset (metres)** and **Vertical offset (metres)**. The buttons at the top are **Align view to image**, **Align to aircraft**, **Replace image file...** and **Remove reference image**.
 - **Show or hide them all** with the reference images button on the viewport's toolbar, beside **Projection**. Its arrow sets their **Opacity**. The button shows only when the livery has a reference image. The **Eye** on the Reference images row does the same, and the Eye on an image's row hides that one.
 
+![The reference images button on the viewport toolbar, with its Opacity slider open](assets/images/reference-images-opacity.png)
+
 The app keeps a link to your file, not a copy. If the file moves, the image's properties say **File not found.**, with **Locate file**.
 
 ---
