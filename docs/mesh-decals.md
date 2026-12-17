@@ -240,6 +240,8 @@ With the rounded rectangle selected, its outline shows on the skin with dots on 
 - **The round gold dots**, where a corner's curve meets each edge, set how far the curve reaches. **The gold diamond** on the curve sets its shape: towards the corner is squarer, away is rounder.
 - Hold **Ctrl** for whole centimetres. **Esc** cancels a drag, and each drag is one step for **Ctrl+Z**.
 
+![Bending an edge, then moving a corner](assets/images/mesh-decals-rounded-rectangle-bend.gif)
+
 Point at a dot and press **full stop** to fly to it and turn about it. Right-click the rounded rectangle and select **Reset to rectangle** to straighten bent edges and moved corners again.
 
 ### A rounded rectangle's properties
@@ -371,6 +373,8 @@ A folder is a block in the stack of decals, like a layer group in Photoshop:
 - Click a folder to select all its decals.
 
 Right-click a decal for **Move to folder** and **Move out of folder**, and a folder for **Rename folder** and **Ungroup**, which removes the folder and keeps its decals. A new decal goes into the selected folder.
+
+![The Mesh decals folder with two folders of decals open](assets/images/mesh-decals-folders.png)
 
 ---
 
