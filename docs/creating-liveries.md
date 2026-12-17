@@ -138,7 +138,7 @@ The toolkit classifies each texture using the official SDK **metadata** from the
 
 ## Painting your livery
 
-![A texture selected in the tree, with its preview, compile flags, image and paint sections and actions on the right](assets/images/livery-textures.png)
+![A texture's properties: its actions beside its name, then its Artwork and Paint sections](assets/images/livery-textures.png)
 
 You can paint a texture inside the toolkit with [Texture painting]({{ '/texture-painting.html' | relative_url }}), or in a program of your own and link the texture to your file, as described below. Both can be used on the same livery, one texture at a time.
 
@@ -241,6 +241,8 @@ Not every monolithic aircraft can show a livery's own registration, and the node
 ## Details
 
 The **Details** node lists every field of the livery's `[fltsim.N]` section (monolithic) or `livery.cfg` (modular) that the simulator supports: title, ATC id, callsign and more, in the file's own order. On a monolithic aircraft the everyday fields are under **Common**, and the rest under **More fields**, folded. Fields that differ from the base aircraft are marked and can be put back with **Reset**. A few are set by the toolkit and shown for reference only.
+
+![The Details node's Common fields](assets/images/livery-details.png)
 
 Each field is saved when you leave it, and **Ctrl+Z** undoes it. A blank title or ATC id, or a title another livery in the project already uses, is refused, and the saved value comes back.
 

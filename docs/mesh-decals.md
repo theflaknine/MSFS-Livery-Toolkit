@@ -342,7 +342,7 @@ The mask moves, turns and resizes with the decal, and each outline and the mask 
 
 ## Colours, finish and draw order
 
-![A mesh decal's Colours, Finish and draw order](assets/images/mesh-decals-sheet.png)
+![A mesh decal's Finish section](assets/images/mesh-decals-sheet.png)
 
 - **Colours** (SVG only): exclude a colour to remove it from the decal, such as a panel behind a logo. The rest of the logo keeps its size and position.
 - **Finish**: select **Roughness** or **Metallic** to give the decal its own finish; cleared, it keeps the finish of the surface underneath. **Blend** sets how much of the value replaces the surface's own. With several colours, **Apply to** picks one colour or **All colours**. The viewport shows an approximation of the finish. A PNG decal with a [composite map](#comp-and-normal-maps) takes its finish from the map instead, and has **Roughness**, **Metallic** and **Occlusion**: how much of each composite map value replaces the paint's.

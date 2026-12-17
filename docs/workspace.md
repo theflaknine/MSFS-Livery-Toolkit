@@ -21,6 +21,9 @@ Everything you do with a project happens on one page, the **Workspace**: your pr
 Everything in the project is one tree:
 
 - **The project** at the top. Select it to rename the project in its title, and to edit its **Package** details, the fields that go into `manifest.json`. They save as soon as you leave each box, and the app re-reads `manifest.json` first, so an edit you made to that file by hand is never overwritten. Its **Liveries** section lists every livery: click a name to load it, use the buttons on its line to duplicate or delete it, or select **Add new livery** on the section's heading.
+
+  ![The project's properties: its Liveries list, Overview, Package and Advanced sections](assets/images/workspace-project-sheet.png)
+
 - **Each livery** below it. One livery is *loaded* at a time: it is the one you are working on, the one drawn in the viewport, and it is marked by an accent bar down the left edge of its rows. Double-click another livery, or right-click it and choose **Load livery**, to switch.
 - **Under the loaded livery**, one node for each part of a livery:
   - **Aircraft model**: every part of the aircraft, with controls to hide parts from the preview and from your thumbnails. See [The viewport](#the-viewport).
@@ -157,6 +160,8 @@ A reference image is a drawing of the aircraft from one side, such as a page of 
 2. Right-click the image's row and select **Align to aircraft**. The view turns to the image. Click a point on the image, then the same point on the aircraft, such as the tip of the spinner. Do the same with a second point far from the first, such as the tip of the rudder. The image is scaled, turned and moved to match. **Esc** cancels.
 
 A reference image shows only in the orthographic view, looking straight along its side; turn to it with the [triad](#the-navigation-triad) or the number pad. It shows in Texture Paint too. Clicks go through it to the aircraft, so it never gets in the way of painting or placing decals.
+
+![A reference image's properties: its preview and its Placement section](assets/images/reference-image-sheet.png)
 
 - **The image's properties**: **View**, **Position** (**In front of the aircraft** or **Behind the aircraft**), **Flip**, and for fine adjustment **Width (metres)**, **Rotation (degrees)**, **Horizontal offset (metres)** and **Vertical offset (metres)**. The buttons at the top are **Align view to image**, **Align to aircraft**, **Replace image file...** and **Remove reference image**.
 - **Show or hide them all** with the reference images button on the viewport's toolbar, beside **Projection**. Its arrow sets their **Opacity**. The button shows only when the livery has a reference image. The **Eye** on the Reference images row does the same, and the Eye on an image's row hides that one.
